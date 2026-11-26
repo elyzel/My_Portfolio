@@ -21,11 +21,14 @@ Este é um portfólio profissional desenvolvido seguindo as **melhores práticas
 
 ### 📋 Seções do Portfólio
 
-1. **Sobre** (`#inicio`) — Apresentação com chuva binária discreta no fundo e acesso rápido a Projetos e Contato.
-2. **Experiência** — Histórico profissional.
-3. **Stack** — Linguagens, web, ferramentas, automação e segurança.
-4. **Projetos** — Vitrine de cards do Salom Finance e do SafeVoice. Ao selecionar um card, o painel abre com navegação circular entre os projetos.
-5. **Contato** — Cards de E-mail e WhatsApp com botões de cópia, seguidos por LinkedIn, GitHub e download do currículo.
+A primeira visita da sessão abre uma intro animada de terminal. Use **Pular intro**, Enter ou Esc para ir direto ao portfólio. Links com fragmento e a preferência por movimento reduzido pulam a animação.
+
+1. **Início** (`#inicio`) — Apresentação com chuva binária discreta no fundo e acesso rápido a Projetos e Contato.
+2. **Sobre** (`#sobre`) — Perfil, trajetória e disponibilidade em uma janela README.
+3. **Experiência** — Histórico profissional.
+4. **Stack** — Linguagens, web, ferramentas, automação e segurança.
+5. **Projetos** — Vitrine de cards do Salom Finance e do SafeVoice. Ao selecionar um card, o painel abre com navegação circular entre os projetos.
+6. **Contato** — Cards de E-mail e WhatsApp com botões de cópia, seguidos por LinkedIn, GitHub e download do currículo.
 
 ---
 
@@ -43,11 +46,13 @@ My Portfolio/
 │   │   ├── layout.css        # Layouts
 │   │   ├── components.css    # Componentes
 │   │   ├── projects.css      # Projetos
-│   │   └── animations.css    # Animações
+│   │   ├── animations.css    # Animações
+│   │   └── intro.css         # Terminal e entrada do site
 │   │
 │   └── js/                    # Scripts
 │       ├── site-navigation.js # Seção ativa e altura do cabeçalho
-│       ├── scroll-animations.js # Palcos das demonstrações
+│       ├── scroll-animations.js # Entrada da seção Sobre e palcos
+│       ├── intro.js            # Sequência da intro
 │       ├── projects.js        # Dados, vitrine, painel e navegação
 │       ├── digital-rain.js    # Fundo binário do hero
 │       └── contact.js         # Cópia de e-mail e telefone
@@ -82,6 +87,8 @@ python -m http.server 8000
 
 # Acesse: http://localhost:8000
 ```
+
+Para repetir a intro na mesma sessão, abra `http://localhost:8000/?intro=1`. Para testar o acesso direto à seção Sobre, abra `http://localhost:8000/#sobre`. Veja como editar o texto ou desativar a intro no [Guia de customização](./docs/CUSTOMIZATION.md#intro-de-terminal).
 
 ### 3. Comece a personalizar! 🎨
 
@@ -247,10 +254,10 @@ O cabeçalho destaca a seção visível. A altura medida compensa a rolagem por 
 
 ## 📊 Estatísticas
 
-- **Arquivos CSS**: 6
-- **Arquivos JS**: 5
+- **Arquivos CSS**: 7
+- **Arquivos JS**: 6
 - **Componentes**: 12+
-- **Seções**: 5
+- **Seções**: 6
 - **Documentação**: ~6.500 palavras
 
 ---
