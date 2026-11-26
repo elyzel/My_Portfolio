@@ -1,4 +1,4 @@
-(() => {
+afterPortfolioIntro(() => {
   // Densidade, brilho e ritmo da chuva, em pixels CSS e segundos.
   const CONFIG = {
     activeFraction: .5,
@@ -325,4 +325,4 @@
   } catch {
     disable();
   }
-})();
+});

@@ -6,6 +6,29 @@
     <meta name="description" content="Projetos e experiência de Eliseu Marinho em desenvolvimento de software, segurança da informação e automação.">
     <title>Eliseu Marinho | Portfólio</title>
     
+    <!-- Decide antes da primeira pintura, com o site visível por padrão. -->
+    <script>
+        (() => {
+            const INTRO_ATIVA = true;
+            if (!INTRO_ATIVA || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const forcar = new URLSearchParams(location.search).get('intro') === '1';
+            try {
+                if (!forcar && sessionStorage.getItem('introSeen')) return;
+            } catch { /* Armazenamento indisponível. */ }
+
+            const root = document.documentElement;
+            root.classList.add('intro-on');
+            document.addEventListener('DOMContentLoaded', () => {
+                if (!root.classList.contains('intro-on')) return;
+                const overlay = document.getElementById('terminal-intro');
+                if (overlay && !overlay.hidden) return;
+                root.classList.remove('intro-on');
+                overlay?.remove();
+                dispatchEvent(new Event('portfolio:intro-end'));
+            }, { once: true });
+        })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +41,17 @@
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/projects.css">
     <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/intro.css">
+    <script src="assets/js/intro.js" defer></script>
 </head>
 <body>
+    <div class="terminal-intro" id="terminal-intro" role="dialog" aria-modal="true" aria-label="Introdução do portfólio" hidden>
+        <button class="terminal-intro__skip" type="button">Pular intro</button>
+        <div class="terminal-intro__transcript" aria-hidden="true">
+            <div class="terminal-intro__line terminal-intro__line--active terminal-intro__input"><span class="terminal-intro__prompt">$</span> <span class="terminal-intro__command"></span></div>
+        </div>
+    </div>
+
     <!-- SVG Symbols -->
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
         <symbol id="safevoice-scene" viewBox="0 0 480 285">

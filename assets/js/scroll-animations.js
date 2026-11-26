@@ -10,6 +10,14 @@
 
 const desktopStory = matchMedia('(min-width: 53rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference)');
 const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
+
+function afterPortfolioIntro(start, options) {
+  if (document.documentElement.classList.contains('intro-on')) {
+    addEventListener('portfolio:intro-end', start, { ...options, once: true });
+  } else {
+    start();
+  }
+}
 function progress(value, start, end) {
   return Math.min(1, Math.max(0, (value - start) / Math.max(1, end - start)));
 }
@@ -715,7 +723,20 @@ function mountSalom(section) {
   };
 }
 
+function mountProjectStory(mount, section) {
+  const pending = new AbortController();
+  let unmount;
+  afterPortfolioIntro(() => {
+    unmount = mount(section);
+  }, { signal: pending.signal });
+
+  return () => {
+    pending.abort();
+    unmount?.();
+  };
+}
+
 const projectStories = {
-  safevoice: mountSafeVoice,
-  salom: mountSalom
+  safevoice: section => mountProjectStory(mountSafeVoice, section),
+  salom: section => mountProjectStory(mountSalom, section)
 };
