@@ -19,11 +19,13 @@ My Portfolio/
 │   │   ├── 🎨 layout.css                 # Estrutura e layouts
 │   │   ├── 🎨 components.css             # Componentes reutilizáveis
 │   │   ├── 🎨 projects.css               # Estilos específicos de projetos
-│   │   └── 🎨 animations.css             # Animações e transições
+│   │   ├── 🎨 animations.css             # Animações e transições
+│   │   └── 🎨 intro.css                  # Terminal e transição de entrada
 │   │
 │   └── 📁 js/                             # Scripts JavaScript
 │       ├── site-navigation.js            # Seção ativa e altura do cabeçalho
-│       ├── scroll-animations.js          # Palcos das demonstrações
+│       ├── scroll-animations.js          # Entrada da seção Sobre e palcos
+│       ├── intro.js                      # Sequência e encerramento do terminal
 │       ├── projects.js                   # Vitrine, detalhes e navegação
 │       ├── digital-rain.js               # Canvas decorativo do hero
 │       ├── contact.js                    # Botões de cópia do contato
@@ -41,7 +43,7 @@ My Portfolio/
 
 ## 📏 Tamanho dos Arquivos
 
-`index.html` carrega seis folhas de estilo e cinco scripts. Cada módulo tem um papel descrito na árvore acima. O currículo é um PDF servido diretamente pela página.
+`index.html` carrega sete folhas de estilo e sete scripts externos. Cada módulo tem um papel descrito na árvore acima. O currículo é um PDF servido diretamente pela página.
 
 ---
 
@@ -61,13 +63,16 @@ My Portfolio/
 5. projects.css       (Features específicas)
          ↓
 6. animations.css     (Camada de polimento)
+         ↓
+7. intro.css           (Terminal e transição de entrada)
 ```
 
 ### Fluxo HTML → CSS → JS
 
-1. O `<head>` carrega as fontes e as seis folhas de estilo.
-2. O `<main>` contém Sobre (`#inicio`), Experiência, Stack, Projetos e Contato. O template dos cards e os templates dos palcos ficam junto de Projetos.
-3. Um script curto no `<head>` aplica o tema antes do primeiro desenho. Após o rodapé, `site-navigation.js` observa as seções; `theme-toggle.js` controla alternância, persistência e sincronização; `scroll-animations.js` registra os controladores das demonstrações; `projects.js` monta a seleção; `digital-rain.js` controla o canvas do hero; `contact.js` gerencia a cópia dos contatos.
+1. Scripts inline no `<head>` aplicam o tema e decidem se a intro será exibida antes da primeira pintura. O `<head>` também carrega as fontes, os estilos e `intro.js` com `defer`.
+2. O `<main>` contém o hero (`#inicio`), Sobre (`#sobre`), Experiência, Stack, Projetos e Contato. O template dos cards e os templates dos palcos ficam junto de Projetos.
+3. Após o rodapé, `site-navigation.js` observa as seções, e `theme-toggle.js` gerencia a alternância, a persistência e a sincronização do tema. `scroll-animations.js` observa a janela do Sobre e registra os controladores que `projects.js` usa nas demonstrações. `digital-rain.js` carrega com `defer`, e `contact.js` gerencia a cópia dos contatos.
+4. Quando há intro, o evento `portfolio:intro-end` libera a chuva digital e a montagem dos observadores e palcos. A transição usa `header`, `main` e `footer` diretamente e remove as classes de animação ao devolver o foco à marca.
 
 ---
 
@@ -77,7 +82,8 @@ My Portfolio/
 
 | Seção | Componentes |
 |-------|-------------|
-| Sobre | Hero com apresentação, chuva digital e botões Ver projetos e Falar comigo |
+| Hero | Apresentação, chuva digital e botões Ver projetos e Falar comigo |
+| Sobre | Janela README com perfil, trajetória e disponibilidade |
 | Experiência | Linha do tempo profissional |
 | Stack | Linguagens, web, ferramentas e automação, segurança |
 | Projetos | Vitrine, setas, indicadores, painel e demonstração sob demanda |
@@ -189,7 +195,7 @@ My Portfolio/
 
 ### Complexidade
 
-- **Seções**: 5 principais (Sobre, Experiência, Stack, Projetos, Contato)
+- **Seções principais** — Hero, Sobre, Experiência, Stack, Projetos e Contato
 - **Componentes reutilizáveis**: 12+
 - **Animações**: 8 principais
 - **Breakpoints**: 3 principais

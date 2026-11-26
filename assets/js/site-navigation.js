@@ -13,9 +13,9 @@
   function updateActive() {
     const index = footerVisible && finalSection >= 0 ? finalSection :
       sections.findLastIndex(section => visible.has(section));
-    if (index < 0 || index === activeIndex) return;
+    if (index === activeIndex) return;
     links[activeIndex]?.removeAttribute('aria-current');
-    links[index].setAttribute('aria-current', 'true');
+    links[index]?.setAttribute('aria-current', 'true');
     activeIndex = index;
   }
 

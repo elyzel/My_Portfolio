@@ -1,0 +1,142 @@
+/**
+ * Intro de terminal e transição para o portfólio
+ */
+
+.terminal-intro {
+    display: none;
+}
+
+.intro-on {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+    background: var(--stage);
+}
+
+.intro-on .terminal-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    align-content: start;
+    grid-template-rows: auto 1fr;
+    gap: 1.25rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: max(1rem, var(--safe-top)) max(1.25rem, env(safe-area-inset-right))
+        max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+    background: var(--stage);
+    color: var(--stage-text);
+    color-scheme: dark;
+    font-family: ui-monospace, Consolas, 'Liberation Mono', monospace;
+}
+
+.terminal-intro__skip {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    justify-self: end;
+    min-height: 44px;
+    padding: .35rem .85rem;
+    border: 1px solid var(--mint);
+    border-radius: .4rem;
+    background: var(--stage);
+    color: var(--mint);
+    font: inherit;
+    cursor: pointer;
+}
+
+.terminal-intro__skip:hover {
+    background: var(--mint);
+    color: var(--stage);
+}
+
+.terminal-intro__skip:focus-visible {
+    outline-color: var(--mint);
+}
+
+.terminal-intro__transcript {
+    align-self: start;
+    width: min(100%, 46rem);
+    margin-block-start: clamp(0rem, 12svh - 2rem, 7rem);
+    margin-inline: auto;
+    font-size: clamp(.9375rem, 2vw, 1.125rem);
+    overflow-wrap: anywhere;
+}
+
+.terminal-intro__line {
+    min-height: 1.6em;
+    white-space: pre-wrap;
+}
+
+.terminal-intro__prompt,
+.terminal-intro__status {
+    color: var(--mint);
+}
+
+.terminal-intro__title {
+    min-height: 1.2em;
+    color: var(--mint);
+    font: 800 clamp(1.6rem, 5vw, 3rem)/1.2 var(--display);
+}
+
+.terminal-intro__input {
+    position: relative;
+}
+
+.terminal-intro__line--active::after {
+    content: '';
+    display: inline-block;
+    width: .55em;
+    height: 1em;
+    margin-inline-start: .1em;
+    background: var(--mint);
+    vertical-align: -.12em;
+    animation: terminal-blink 1s steps(1) infinite;
+}
+
+.terminal-intro__input::after {
+    position: absolute;
+    top: .3em;
+    left: 2ch;
+    transform: translateX(var(--terminal-command-width, 0ch));
+}
+
+/* O título do hero começa junto com a revelação do site. */
+.intro-on:not(.intro-leaving) .hero h1 span {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .intro-leaving .terminal-intro {
+        animation: terminal-out .95s cubic-bezier(.7, 0, .25, 1) both;
+    }
+
+    .intro-leaving body > :is(header, main, footer) {
+        animation: portfolio-in .95s cubic-bezier(.22, .65, .35, 1) both;
+    }
+}
+
+@keyframes terminal-blink {
+    50% { opacity: 0; }
+}
+
+@keyframes terminal-out {
+    to { transform: translateX(100%); }
+}
+
+@keyframes portfolio-in {
+    from {
+        opacity: 0;
+        transform: translateX(-2rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal-intro__line--active::after {
+        animation: none;
+    }
+}

@@ -17,6 +17,29 @@
         })();
     </script>
     
+    <!-- Decide antes da primeira pintura, com o site visível por padrão. -->
+    <script>
+        (() => {
+            const INTRO_ATIVA = true;
+            if (!INTRO_ATIVA || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const forcar = new URLSearchParams(location.search).get('intro') === '1';
+            try {
+                if (!forcar && sessionStorage.getItem('introSeen')) return;
+            } catch { /* Armazenamento indisponível. */ }
+
+            const root = document.documentElement;
+            root.classList.add('intro-on');
+            document.addEventListener('DOMContentLoaded', () => {
+                if (!root.classList.contains('intro-on')) return;
+                const overlay = document.getElementById('terminal-intro');
+                if (overlay && !overlay.hidden) return;
+                root.classList.remove('intro-on');
+                overlay?.remove();
+                dispatchEvent(new Event('portfolio:intro-end'));
+            }, { once: true });
+        })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,8 +52,17 @@
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/projects.css">
     <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/intro.css">
+    <script src="assets/js/intro.js" defer></script>
 </head>
 <body>
+    <div class="terminal-intro" id="terminal-intro" role="dialog" aria-modal="true" aria-label="Introdução do portfólio" hidden>
+        <button class="terminal-intro__skip" type="button">Pular intro</button>
+        <div class="terminal-intro__transcript" aria-hidden="true">
+            <div class="terminal-intro__line terminal-intro__line--active terminal-intro__input"><span class="terminal-intro__prompt">$</span> <span class="terminal-intro__command"></span></div>
+        </div>
+    </div>
+
     <!-- SVG Symbols -->
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
         <symbol id="safevoice-scene" viewBox="0 0 480 285">
@@ -70,7 +102,7 @@
         <div class="wrap header-inner">
             <a class="brand" href="#inicio">Eliseu Marinho</a>
             <nav aria-label="Navegação principal">
-                <a href="#inicio">Sobre</a>
+                <a href="#sobre">Sobre</a>
                 <a href="#experiencia">Experiência</a>
                 <a href="#stack">Stack</a>
                 <a href="#projetos">Projetos</a>
@@ -101,6 +133,33 @@
                 </div>
             </div>
         </div>
+
+        <!-- Sobre -->
+        <section class="section about" id="sobre" aria-labelledby="about-title">
+            <div class="wrap">
+                <h2 id="about-title">Sobre</h2>
+                <div class="about__window">
+                    <div class="about__bar">
+                        <span class="about__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span>~/eliseu/README.md</span>
+                    </div>
+                    <div class="about__body">
+                        <div>
+                            <h3>Quem sou</h3>
+                            <p>Tenho 21 anos, curso Engenharia de Software no Inatel e sou estagiário em Segurança da Informação.</p>
+                        </div>
+                        <div>
+                            <h3>Trajetória</h3>
+                            <p>Fui soldado no Exército Brasileiro e jovem aprendiz de TI no Grupo Muffato. No Inatel, atuo com análise de vulnerabilidades, homologação de aplicações e automação de processos.</p>
+                        </div>
+                        <div>
+                            <h3>Status</h3>
+                            <p>Estou aberto a estágio em Desenvolvimento ou a uma vaga de Desenvolvedor Júnior.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Experience Section -->
         <section class="section" id="experiencia" aria-labelledby="experience-title">

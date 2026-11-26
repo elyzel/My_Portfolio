@@ -35,7 +35,7 @@ Este guia ensina como personalizar o portfólio para criar sua própria versão 
 
 ### 2. Navegação
 
-Edite a ordem do menu no `<nav>` de `index.html`. Cada `href` deve apontar para um ID de seção. Sobre e a marca apontam para o hero (`#inicio`). `site-navigation.js` usa os links do menu para atualizar o destaque durante a rolagem.
+Edite a ordem do menu no `<nav>` de `index.html`. Cada `href` deve apontar para um ID de seção. O link Sobre aponta para `#sobre`, e a marca aponta para o hero (`#inicio`). `site-navigation.js` usa os links do menu para atualizar o destaque durante a rolagem.
 
 ### 3. Links de Contato
 
@@ -234,6 +234,14 @@ Use um `id` único para o link `#projetos/novo-projeto`. Campos como `logo`, `pr
 ---
 
 ## 🎬 Customizando Animações
+
+### Intro de terminal
+
+Em `assets/js/intro.js`, edite `NOME` para trocar o nome digitado e a lista `README` para trocar o texto exibido. Cada item da lista corresponde a uma linha. Use uma string vazia para inserir uma linha em branco. O prefixo `# ` marca o título e `> ` destaca a última mensagem. Defina `MOSTRAR_COMANDO = false` para ocultar `cat README.md`.
+
+Para desligar a intro em todo o site, defina `INTRO_ATIVA = false` no script inline no `<head>` de `index.html`. Com ela ativa, `?intro=1` permite repetir o teste na mesma sessão. Links com fragmento e a preferência por movimento reduzido pulam a intro, inclusive com o parâmetro de teste.
+
+O texto da seção Sobre é editado em `index.html`, dentro de `#sobre`.
 
 ### Chuva digital do hero
 

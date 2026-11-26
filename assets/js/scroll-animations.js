@@ -10,6 +10,29 @@
 
 const desktopStory = matchMedia('(min-width: 53rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference)');
 const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
+
+function afterPortfolioIntro(start, options) {
+  if (document.documentElement.classList.contains('intro-on')) {
+    addEventListener('portfolio:intro-end', start, { ...options, once: true });
+  } else {
+    start();
+  }
+}
+function createEntryObserver(visibleClass) {
+  return new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add(visibleClass);
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .18 });
+}
+
+afterPortfolioIntro(() => {
+  const about = document.querySelector('.about__window');
+  if (about && motionAllowed.matches) createEntryObserver('about-in-view').observe(about);
+});
+
 function progress(value, start, end) {
   return Math.min(1, Math.max(0, (value - start) / Math.max(1, end - start)));
 }
@@ -633,13 +656,7 @@ function mountSalom(section) {
     enableModel();
   });
 
-  const mobileObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('sf-in-view');
-      mobileObserver.unobserve(entry.target);
-    }
-  }, { threshold: .18 });
+  const mobileObserver = createEntryObserver('sf-in-view');
 
   function syncLayout() {
     section.classList.toggle('sf-ready', desktopStory.matches);
@@ -713,7 +730,20 @@ function mountSalom(section) {
   };
 }
 
+function mountProjectStory(mount, section) {
+  const pending = new AbortController();
+  let unmount;
+  afterPortfolioIntro(() => {
+    unmount = mount(section);
+  }, { signal: pending.signal });
+
+  return () => {
+    pending.abort();
+    unmount?.();
+  };
+}
+
 const projectStories = {
-  safevoice: mountSafeVoice,
-  salom: mountSalom
+  safevoice: section => mountProjectStory(mountSafeVoice, section),
+  salom: section => mountProjectStory(mountSalom, section)
 };
