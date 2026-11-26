@@ -18,6 +18,21 @@ function afterPortfolioIntro(start, options) {
     start();
   }
 }
+function createEntryObserver(visibleClass) {
+  return new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add(visibleClass);
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .18 });
+}
+
+afterPortfolioIntro(() => {
+  const about = document.querySelector('.about__window');
+  if (about && motionAllowed.matches) createEntryObserver('about-in-view').observe(about);
+});
+
 function progress(value, start, end) {
   return Math.min(1, Math.max(0, (value - start) / Math.max(1, end - start)));
 }
@@ -642,13 +657,7 @@ function mountSalom(section) {
     enableModel();
   });
 
-  const mobileObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('sf-in-view');
-      mobileObserver.unobserve(entry.target);
-    }
-  }, { threshold: .18 });
+  const mobileObserver = createEntryObserver('sf-in-view');
 
   function syncLayout() {
     section.classList.toggle('sf-ready', desktopStory.matches);

@@ -36,12 +36,13 @@
         }
     }
 
-    /* Animação de entrada dos cards do Salom Finance */
+    /* Entrada da janela Sobre e dos cards do Salom Finance */
+    .about__window.about-in-view,
     .sf-mini.sf-in-view > :not(.sf-confetti) {
-        animation: sf-card-in .43s ease-out both;
+        animation: card-in .43s ease-out both;
     }
 
-    @keyframes sf-card-in {
+    @keyframes card-in {
         from {
             opacity: .58;
             transform: translateY(.4rem);
