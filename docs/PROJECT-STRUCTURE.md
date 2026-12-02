@@ -13,6 +13,8 @@ My Portfolio/
 │
 ├── 📁 assets/                              # Todos os recursos do site
 │   │
+│   ├── 📁 icons/stack/                     # Logos locais da stack e licença do Devicon
+│   │
 │   ├── 📁 css/                            # Estilos organizados por responsabilidade
 │   │   ├── 🎨 variables.css              # Variáveis CSS e design tokens
 │   │   ├── 🎨 base.css                   # Reset e estilos fundamentais
@@ -89,7 +91,7 @@ My Portfolio/
 | Hero | Apresentação, chuva digital e botões Ver projetos e Falar comigo |
 | Sobre | Janela README com perfil, trajetória e disponibilidade |
 | Experiência | Cargo e resumo à esquerda da linha do tempo, com tópicos expansíveis e cenas animadas à direita em telas largas |
-| Stack | Linguagens, web, ferramentas e automação, segurança |
+| Stack | Painéis de Linguagens, Desenvolvimento web, Versionamento, Automação e produtividade e Segurança da informação |
 | Projetos | Vitrine, setas, indicadores, painel e demonstração sob demanda |
 | Contato | Cards de E-mail e WhatsApp com cópia, LinkedIn e GitHub, e download centralizado do currículo |
 

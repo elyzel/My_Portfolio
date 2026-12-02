@@ -445,32 +445,127 @@
 }
 
 
-/* Stack Section */
-.stack-list {
-    margin: 1.5rem 0 0;
-}
-
-.stack-row {
+/* Painéis da stack técnica */
+.stack-panels {
     display: grid;
-    grid-template-columns: minmax(10rem, .42fr) minmax(0, 1fr);
-    gap: 1.5rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--line);
+    gap: clamp(.85rem, 2vw, 1.4rem);
+    margin-top: clamp(1.5rem, 4vw, 2.75rem);
 }
 
-.stack-row:last-child {
-    border-bottom: 1px solid var(--line);
+.stack-panel {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    container-type: inline-size;
+    gap: 1rem;
+    min-width: 0;
+    padding: clamp(.85rem, 2.5vw, 1.6rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--panel);
 }
 
-.stack-row dt {
-    color: var(--accent);
-    font-weight: 600;
+.stack-panel h3 {
+    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+    letter-spacing: -.025em;
 }
 
-.stack-row dd {
+.stack-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
     margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
+.stack-tiles--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stack-tiles--skills {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+@container (min-width: 22rem) {
+    .stack-tiles--languages {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.stack-tile {
+    display: grid;
+    place-items: center;
+    align-content: start;
+    gap: .55rem;
+    min-width: 0;
+    min-height: 6rem;
+    padding: .8rem .35rem;
+    border: 1px solid color-mix(in srgb, var(--line) 45%, var(--bg));
+    border-radius: .7rem;
+    background: var(--bg);
+    font-size: clamp(.875rem, 1.75vw, .9375rem);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.stack-tile__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: .65rem;
+    background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+    color: var(--accent);
+}
+
+.stack-tile__icon :is(img, svg) {
+    display: block;
+    width: 1.625rem;
+    height: 1.625rem;
+    object-fit: contain;
+}
+
+.stack-tile__icon svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+:root[data-theme="dark"] .stack-tile__github {
+    filter: invert(1);
+}
+
+.stack-tile__level {
+    display: block;
+    margin-top: .14rem;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 500;
+}
+
+@media (min-width: 48rem) {
+    .stack-panels {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .stack-panel {
+        grid-column: span 5;
+    }
+
+    .stack-panel--wide {
+        grid-column: span 7;
+    }
+
+    .stack-panel--full {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Etiquetas usadas nos painéis de Projetos */
 .stack-tags {
     display: flex;
     flex-wrap: wrap;
@@ -693,9 +788,8 @@ a.contact-value:hover,
     flex: 0 0 auto;
 }
 
-/* Responsive Stack & Contact */
+/* Contato em uma coluna nas telas pequenas */
 @media (max-width: 42rem) {
-    .stack-row,
     .contact-cards {
         grid-template-columns: minmax(0, 1fr);
     }

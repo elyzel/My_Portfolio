@@ -166,6 +166,7 @@ html.theme-fallback body > header,
 html.theme-fallback body > footer,
 html.theme-fallback .section,
 html.theme-fallback .contact-card,
+html.theme-fallback :is(.stack-panel, .stack-tile, .stack-tile__icon, .stack-tile__level),
 html.theme-fallback .stack-tags li,
 html.theme-fallback .project-detail,
 html.theme-fallback .button {
@@ -184,6 +185,7 @@ html.theme-fallback body {
     html.theme-fallback body > footer,
     html.theme-fallback .section,
     html.theme-fallback .contact-card,
+    html.theme-fallback :is(.stack-panel, .stack-tile, .stack-tile__icon, .stack-tile__level),
     html.theme-fallback .stack-tags li,
     html.theme-fallback .project-detail,
     html.theme-fallback .button {
