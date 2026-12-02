@@ -102,9 +102,11 @@ nav a[aria-current="true"] {
 
 .experience {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem 3rem;
-    align-items: start;
+    gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.experience > h2 {
+    font-size: clamp(2.4rem, 4vw, 4rem);
 }
 
 /* === FOOTER === */
@@ -121,10 +123,6 @@ footer {
 @media (max-width: 42rem) {
     .wrap {
         width: calc(100% - 2rem);  /* Reduz padding lateral */
-    }
-    
-    .experience {
-        grid-template-columns: 1fr;  /* Uma coluna em telas pequenas */
     }
 }
 

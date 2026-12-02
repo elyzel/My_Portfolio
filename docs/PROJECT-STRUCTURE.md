@@ -18,6 +18,7 @@ My Portfolio/
 │   │   ├── 🎨 base.css                   # Reset e estilos fundamentais
 │   │   ├── 🎨 layout.css                 # Estrutura e layouts
 │   │   ├── 🎨 components.css             # Componentes reutilizáveis
+│   │   ├── 🎨 experience-scenes.css      # Ilustrações e animações dos tópicos
 │   │   ├── 🎨 projects.css               # Estilos específicos de projetos
 │   │   ├── 🎨 animations.css             # Animações e transições
 │   │   └── 🎨 intro.css                  # Terminal e transição de entrada
@@ -25,6 +26,7 @@ My Portfolio/
 │   └── 📁 js/                             # Scripts JavaScript
 │       ├── site-navigation.js            # Seção ativa e altura do cabeçalho
 │       ├── scroll-animations.js          # Entrada da seção Sobre e palcos
+│       ├── timeline-scroll.js             # Bolinha e brilho na linha do tempo da Experiência
 │       ├── intro.js                      # Sequência e encerramento do terminal
 │       ├── projects.js                   # Vitrine, detalhes e navegação
 │       ├── digital-rain.js               # Canvas decorativo do hero
@@ -43,7 +45,7 @@ My Portfolio/
 
 ## 📏 Tamanho dos Arquivos
 
-`index.html` carrega sete folhas de estilo e sete scripts externos. Cada módulo tem um papel descrito na árvore acima. O currículo é um PDF servido diretamente pela página.
+`index.html` carrega oito folhas de estilo e oito scripts externos. Cada módulo tem um papel descrito na árvore acima. O currículo é um PDF servido diretamente pela página.
 
 ---
 
@@ -60,18 +62,20 @@ My Portfolio/
          ↓
 4. components.css     (Componentes reutilizáveis)
          ↓
-5. projects.css       (Features específicas)
+5. experience-scenes.css (Cenas dos tópicos da Experiência)
          ↓
-6. animations.css     (Camada de polimento)
+6. projects.css       (Features específicas)
          ↓
-7. intro.css           (Terminal e transição de entrada)
+7. animations.css     (Camada de polimento)
+         ↓
+8. intro.css           (Terminal e transição de entrada)
 ```
 
 ### Fluxo HTML → CSS → JS
 
 1. Scripts inline no `<head>` aplicam o tema e decidem se a intro será exibida antes da primeira pintura. O `<head>` também carrega as fontes, os estilos e `intro.js` com `defer`.
 2. O `<main>` contém o hero (`#inicio`), Sobre (`#sobre`), Experiência, Stack, Projetos e Contato. O template dos cards e os templates dos palcos ficam junto de Projetos.
-3. Após o rodapé, `site-navigation.js` observa as seções, e `theme-toggle.js` gerencia a alternância, a persistência e a sincronização do tema. `scroll-animations.js` observa a janela do Sobre e registra os controladores que `projects.js` usa nas demonstrações. `digital-rain.js` carrega com `defer`, e `contact.js` gerencia a cópia dos contatos.
+3. Após o rodapé, `site-navigation.js` observa as seções, e `theme-toggle.js` gerencia a alternância, a persistência e a sincronização do tema. `scroll-animations.js` observa a janela do Sobre e registra os controladores que `projects.js` usa nas demonstrações. `timeline-scroll.js` usa a altura do cabeçalho para posicionar a bolinha na Experiência. `digital-rain.js` carrega com `defer`, e `contact.js` gerencia a cópia dos contatos.
 4. Quando há intro, o evento `portfolio:intro-end` libera a chuva digital e a montagem dos observadores e palcos. A transição usa `header`, `main` e `footer` diretamente e remove as classes de animação ao devolver o foco à marca.
 
 ---
@@ -84,7 +88,7 @@ My Portfolio/
 |-------|-------------|
 | Hero | Apresentação, chuva digital e botões Ver projetos e Falar comigo |
 | Sobre | Janela README com perfil, trajetória e disponibilidade |
-| Experiência | Linha do tempo profissional |
+| Experiência | Cargo e resumo à esquerda da linha do tempo, com tópicos expansíveis e cenas animadas à direita em telas largas |
 | Stack | Linguagens, web, ferramentas e automação, segurança |
 | Projetos | Vitrine, setas, indicadores, painel e demonstração sob demanda |
 | Contato | Cards de E-mail e WhatsApp com cópia, LinkedIn e GitHub, e download centralizado do currículo |

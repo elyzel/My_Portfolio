@@ -51,6 +51,7 @@
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/layout.css">
     <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/experience-scenes.css">
     <link rel="stylesheet" href="assets/css/projects.css">
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/intro.css">
@@ -168,19 +169,140 @@
                 <h2 id="experience-title">Experiência</h2>
                 <ol class="timeline" role="list">
                     <li class="timeline-item">
-                        <h3>Soldado</h3>
-                        <p class="meta"><span>Exército Brasileiro</span><span>1 ano e 4 meses</span></p>
-                        <p class="intro">Serviço militar obrigatório, com atuação como secretário. Organização de documentos, controle de registros e atendimento ao público.</p>
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="experience-summary">
+                            <h3>Soldado</h3>
+                            <p class="meta"><span>Exército Brasileiro</span><span>1 ano e 4 meses</span></p>
+                            <p class="intro">Serviço militar obrigatório, com atuação como secretário. Organização de documentos, controle de registros e atendimento ao público.</p>
+                        </div>
+                        <div class="experience-topics">
+                            <details class="experience-topic">
+                                <summary>Comunicação clara e disciplina</summary>
+                                <div class="experience-topic__body">
+                                    <p>Desenvolvi comunicação objetiva e disciplina para cumprir as rotinas e instruções do serviço militar.</p>
+                                    <div class="experience-scene experience-scene--brief" aria-hidden="true">
+                                        <span class="scene-sheet"></span>
+                                        <div class="scene-flow"><span class="scene-node scene-step scene-step--1">1. Ouvir</span><span class="scene-node scene-step scene-step--2">2. Confirmar</span><span class="scene-node scene-step scene-step--3">3. Executar</span></div>
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="experience-topic">
+                                <summary>Respeito à hierarquia</summary>
+                                <div class="experience-topic__body">
+                                    <p>Seguia a cadeia de comando no encaminhamento de demandas e no cumprimento de orientações.</p>
+                                    <div class="experience-scene experience-scene--chain" aria-hidden="true">
+                                        <div class="scene-tree"><span class="scene-node scene-step scene-step--3">Comando</span><span class="scene-node scene-step scene-step--2">Responsável</span><span class="scene-node scene-step scene-step--1">Solicitação</span></div>
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="experience-topic">
+                                <summary>Atendimento ao público</summary>
+                                <div class="experience-topic__body">
+                                    <p>Atendia o público, esclarecia dúvidas e encaminhava solicitações ao setor responsável.</p>
+                                    <div class="experience-scene experience-scene--counter" aria-hidden="true">
+                                        <div class="scene-workstation"><span class="scene-person"></span><span class="scene-slip">Solicitação</span><span class="scene-desk"></span><span class="scene-person"></span></div>
+                                        <span class="scene-status">Encaminhada</span>
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="experience-topic">
+                                <summary>Secretaria e documentação militar</summary>
+                                <div class="experience-topic__body">
+                                    <p>Como secretário, era responsável pela organização da documentação dos militares e pelo controle dos registros.</p>
+                                    <div class="experience-scene experience-scene--archive" aria-hidden="true">
+                                        <div class="scene-archive"><span class="scene-sheet">Registro</span><span class="scene-folder">Arquivo</span></div>
+                                        <span class="scene-status">Organizado</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
                     </li>
                     <li class="timeline-item">
-                        <h3>Jovem Aprendiz de TI</h3>
-                        <p class="meta"><span>Grupo Muffato</span><span>1 ano e 8 meses</span></p>
-                        <p class="intro">Suporte de TI ao público interno, manutenção de equipamentos e instalação de softwares corporativos.</p>
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="experience-summary">
+                            <h3>Jovem Aprendiz de TI</h3>
+                            <p class="meta"><span>Grupo Muffato</span><span>1 ano e 8 meses</span></p>
+                            <p class="intro">Suporte de TI ao público interno, manutenção de equipamentos e instalação de softwares corporativos.</p>
+                        </div>
+                        <div class="experience-topics">
+                            <details class="experience-topic">
+                                <summary>Suporte de TI aos colaboradores</summary>
+                                <div class="experience-topic__body">
+                                    <p>Atendia os colaboradores da empresa e ajudava a resolver dúvidas e problemas de TI no dia a dia.</p>
+                                    <div class="experience-scene experience-scene--support" aria-hidden="true">
+                                        <div class="scene-workstation"><span class="scene-person"></span><span class="scene-bubble">?</span><span class="scene-laptop"></span><span class="scene-desk"></span><span class="scene-person"></span></div>
+                                        <span class="scene-status">Chamado atendido</span>
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="experience-topic">
+                                <summary>Manutenção de computadores</summary>
+                                <div class="experience-topic__body">
+                                    <p>Realizava manutenção nos computadores utilizados pelas equipes internas.</p>
+                                    <div class="experience-scene experience-scene--repair" aria-hidden="true">
+                                        <div class="scene-hardware"><span class="scene-tower"><span class="scene-chip"></span></span><span class="scene-monitor"><span class="scene-power">✓</span></span></div>
+                                        <span class="scene-status">Teste concluído</span>
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="experience-topic">
+                                <summary>Instalação de programas corporativos</summary>
+                                <div class="experience-topic__body">
+                                    <p>Instalava os programas utilizados pelos colaboradores em suas estações de trabalho.</p>
+                                    <div class="experience-scene experience-scene--install" aria-hidden="true">
+                                        <div class="scene-download"><span class="scene-package">Programa</span><span class="scene-monitor"><span class="scene-meter"><span class="scene-fill"></span></span></span></div>
+                                        <span class="scene-status">Instalado</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
                     </li>
                     <li class="timeline-item timeline-current">
-                        <h3>Estagiário em Segurança da Informação</h3>
-                        <p class="meta"><span>Instituto Nacional de Telecomunicações (Inatel)</span><span class="period">Atual</span></p>
-                        <p class="intro">Análise de vulnerabilidades, homologação de aplicações web e desktop e automação de processos com Power Automate.</p>
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="experience-summary">
+                            <h3>Estagiário em Segurança da Informação</h3>
+                            <p class="meta"><span>Instituto Nacional de Telecomunicações (Inatel)</span><span class="period">Atual</span></p>
+                            <p class="intro">Análise de vulnerabilidades, homologação de aplicações web e desktop e automação de processos com Power Automate.</p>
+                        </div>
+                        <div class="experience-topics">
+                            <details class="experience-topic">
+                                <summary>Monitoramento e correção de vulnerabilidades</summary>
+                                <div class="experience-topic__body">
+                                    <p>Acompanho vulnerabilidades divulgadas em registros CVE e alertas da CISA. Uso relatórios do antivírus para orientar ações corretivas e preventivas.</p>
+                                    <div class="experience-scene experience-scene--alerts" aria-hidden="true">
+                                        <div class="scene-alerts"><span class="scene-node scene-step scene-step--1">CVE / CISA</span><span class="scene-node scene-step scene-step--2">Relatório</span></div>
+                                        <div class="scene-flow"><span class="scene-node scene-step scene-step--1">Correção</span><span class="scene-node scene-step scene-step--2">Prevenção</span></div>
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="experience-topic">
+                                <summary>Análise de segurança de aplicações web</summary>
+                                <div class="experience-topic__body">
+                                    <p>Avalio a reputação do domínio, os protocolos e as portas usados pela aplicação e os sinais de integridade do site.</p>
+                                    <div class="experience-scene experience-scene--web" aria-hidden="true">
+                                        <div class="scene-browser"><span class="scene-address">Aplicação web</span><div class="scene-flow"><span class="scene-node scene-step scene-step--1">Domínio</span><span class="scene-node scene-step scene-step--2">Comunicação</span><span class="scene-node scene-step scene-step--3">Integridade</span></div></div>
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="experience-topic">
+                                <summary>Análise de comportamento e riscos de software</summary>
+                                <div class="experience-topic__body">
+                                    <p>Analiso logs, privilégios administrativos e comunicações de rede para identificar vulnerabilidades, riscos operacionais e sinais de comportamento suspeito. Também faço uma revisão inicial da política de privacidade e do tratamento de dados.</p>
+                                    <div class="experience-scene experience-scene--review" aria-hidden="true">
+                                        <div class="scene-browser"><span class="scene-address">Análise de software</span><div class="scene-flow"><span class="scene-node scene-step scene-step--1">Logs</span><span class="scene-node scene-step scene-step--2">Privilégios</span><span class="scene-node scene-step scene-step--3">Rede</span><span class="scene-node scene-step scene-step--4">Privacidade</span></div></div>
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="experience-topic">
+                                <summary>Configuração de IA para rotinas de trabalho</summary>
+                                <div class="experience-topic__body">
+                                    <p>Configuro ferramentas de IA para automatizar demandas recorrentes.</p>
+                                    <div class="experience-scene experience-scene--automation" aria-hidden="true">
+                                        <div class="scene-automation"><span class="scene-queue"><i></i><i></i><i></i></span><span class="scene-node scene-step scene-step--2">IA</span><span class="scene-sheet">Saída</span></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
                     </li>
                 </ol>
             </div>
@@ -602,6 +724,7 @@ k8*X#x9!c@24Q?&</pre>
     <script src="assets/js/site-navigation.js"></script>
     <script src="assets/js/theme-toggle.js"></script>
     <script src="assets/js/scroll-animations.js"></script>
+    <script src="assets/js/timeline-scroll.js"></script>
     <script src="assets/js/projects.js"></script>
     <script src="assets/js/digital-rain.js" defer></script>
     <script src="assets/js/contact.js"></script>

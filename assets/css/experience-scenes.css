@@ -1,0 +1,341 @@
+/* Ilustrações decorativas dos tópicos da seção Experiência. */
+.experience-scene {
+    --scene-surface: color-mix(in srgb, var(--stage) 86%, var(--mint));
+    display: grid;
+    min-height: 10.5rem;
+    align-content: center;
+    justify-items: center;
+    gap: .85rem;
+    padding: .8rem .5rem;
+    border: 1px solid var(--stage-line);
+    border-radius: .6rem;
+    background:
+        radial-gradient(circle at 50% 15%, var(--scene-surface), var(--stage) 70%);
+    color: var(--stage-text);
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    pointer-events: none;
+}
+
+.scene-flow,
+.scene-alerts,
+.scene-automation,
+.scene-hardware,
+.scene-download,
+.scene-archive {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+}
+
+.scene-node,
+.scene-status,
+.scene-slip,
+.scene-bubble {
+    padding: .3rem .45rem;
+    border: 1px solid var(--stage-muted);
+    border-radius: .35rem;
+    background: var(--stage);
+}
+
+.scene-node {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.scene-status {
+    border-color: var(--mint);
+    color: var(--mint);
+}
+
+.scene-status::before {
+    content: '✓ ';
+}
+
+.scene-sheet,
+.scene-package,
+.scene-folder {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 2.6rem;
+    padding: .15rem;
+    border: 1px solid var(--stage-muted);
+    border-radius: .25rem;
+    background: var(--scene-surface);
+    font-size: .65rem;
+}
+
+.scene-sheet:empty::before {
+    content: '';
+    width: 60%;
+    height: .16rem;
+    background: var(--mint);
+    box-shadow: 0 -.42rem var(--stage-muted), 0 .42rem var(--stage-muted);
+}
+
+.scene-folder {
+    width: 4.4rem;
+    height: 2.4rem;
+    border-color: var(--mint);
+    color: var(--mint);
+}
+
+.scene-tree {
+    display: grid;
+    justify-items: center;
+}
+
+.scene-tree .scene-node + .scene-node::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    height: .45rem;
+    border-left: 1px solid var(--mint);
+}
+
+.scene-tree .scene-node {
+    position: relative;
+}
+
+.scene-tree .scene-node + .scene-node {
+    margin-top: .45rem;
+}
+
+.scene-workstation {
+    display: flex;
+    position: relative;
+    align-items: end;
+    justify-content: space-between;
+    min-height: 4.75rem;
+    width: min(100%, 13rem);
+    padding-inline: .35rem;
+    padding-bottom: .5rem;
+}
+
+.scene-person {
+    position: relative;
+    width: 1.65rem;
+    height: 1.45rem;
+    border-radius: .8rem .8rem .2rem .2rem;
+    background: var(--scene-surface);
+    border: 1px solid var(--stage-muted);
+}
+
+.scene-person::before {
+    content: '';
+    position: absolute;
+    top: -1.35rem;
+    left: 50%;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--stage-muted);
+    border-radius: 50%;
+    background: var(--scene-surface);
+    transform: translateX(-50%);
+}
+
+.scene-desk {
+    position: absolute;
+    inset: auto 1.65rem .65rem;
+    height: .8rem;
+    border-top: .25rem solid var(--mint);
+    border-inline: 1px solid var(--stage-muted);
+}
+
+.scene-bubble {
+    position: absolute;
+    top: .15rem;
+    left: 16%;
+    color: var(--mint);
+}
+
+.scene-laptop,
+.scene-slip {
+    position: absolute;
+    bottom: 1.45rem;
+    left: 56%;
+}
+
+.scene-slip {
+    left: 33%;
+    font-size: .65rem;
+}
+
+.scene-laptop {
+    width: 2.45rem;
+    height: 1.65rem;
+    border: 2px solid var(--stage-muted);
+    border-bottom: .25rem solid var(--mint);
+    border-radius: .2rem;
+    background: var(--scene-surface);
+}
+
+.scene-tower,
+.scene-monitor {
+    display: grid;
+    place-items: center;
+    height: 3.65rem;
+    border: 2px solid var(--stage-muted);
+    border-radius: .35rem;
+    background: var(--stage);
+}
+
+.scene-tower {
+    width: 2.45rem;
+}
+
+.scene-monitor {
+    width: 5.2rem;
+    border-bottom: .32rem solid var(--stage-muted);
+}
+
+.scene-chip {
+    width: 1.2rem;
+    height: 1.2rem;
+    border: .22rem double var(--mint);
+    background: var(--scene-surface);
+}
+
+.scene-power {
+    color: var(--mint);
+    font-size: 1.4rem;
+}
+
+.scene-package {
+    border-style: dashed;
+}
+
+.scene-meter {
+    width: 70%;
+    height: .42rem;
+    padding: 1px;
+    border: 1px solid var(--stage-muted);
+    border-radius: .25rem;
+}
+
+.scene-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--mint);
+    transform-origin: left;
+}
+
+.scene-browser {
+    display: grid;
+    width: 100%;
+    max-width: 18rem;
+    padding: .5rem;
+    gap: .65rem;
+    border: 1px solid var(--stage-muted);
+    border-radius: .45rem;
+    background: var(--stage);
+}
+
+.scene-address {
+    padding: .3rem;
+    border-radius: .3rem;
+    background: var(--scene-surface);
+    color: var(--mint);
+}
+
+.experience-scene--review .scene-flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scene-queue {
+    display: grid;
+    width: 2.3rem;
+    gap: .3rem;
+}
+
+.scene-queue i {
+    height: .35rem;
+    border: 1px solid var(--stage-muted);
+    border-radius: .15rem;
+    background: var(--scene-surface);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .experience-topic[open] .scene-step {
+        animation: experience-step .45s var(--step-delay) ease-out both;
+    }
+
+    .scene-step--1 { --step-delay: .15s; }
+    .scene-step--2 { --step-delay: .56s; }
+    .scene-step--3 { --step-delay: .97s; }
+    .scene-step--4 { --step-delay: 1.38s; }
+
+    .experience-topic[open] .scene-status {
+        animation: experience-rise .4s 1.35s ease-out both;
+    }
+
+    .experience-topic[open] .scene-bubble,
+    .experience-topic[open] .scene-address {
+        animation: experience-rise .35s ease-out both;
+    }
+
+    .experience-topic[open] .scene-laptop,
+    .experience-topic[open] .scene-folder {
+        animation: experience-step .55s .7s ease-out both;
+    }
+
+    .experience-topic[open] .scene-slip {
+        animation: experience-send .9s .2s ease-in-out both;
+    }
+
+    .experience-topic[open] :is(.scene-archive, .scene-automation) .scene-sheet,
+    .experience-topic[open] .scene-package {
+        animation: experience-send .55s var(--send-delay, .1s) ease-out both;
+    }
+
+    .scene-automation .scene-sheet { --send-delay: 1.1s; }
+
+    .experience-topic[open] .scene-chip {
+        animation: experience-seat .7s .16s ease-out both;
+    }
+
+    .experience-topic[open] .scene-power {
+        animation: experience-rise .4s .98s ease-out both;
+    }
+
+    .experience-topic[open] .scene-fill {
+        animation: experience-fill 1s .35s ease-in-out both;
+    }
+
+    .experience-topic[open] .scene-queue i {
+        animation: experience-send .45s var(--queue-delay, .1s) ease-out both;
+    }
+
+    .scene-queue i:nth-child(2) { --queue-delay: .25s; }
+    .scene-queue i:nth-child(3) { --queue-delay: .4s; }
+}
+
+@keyframes experience-step {
+    from { opacity: .35; transform: translateY(.25rem); }
+    60% { border-color: var(--mint); }
+}
+
+@keyframes experience-rise {
+    from { opacity: 0; transform: translateY(.35rem) scale(.92); }
+}
+
+@keyframes experience-send {
+    from { opacity: 0; transform: translateX(-.85rem); }
+}
+
+@keyframes experience-seat {
+    from { opacity: .25; transform: translateX(-.6rem) scale(1.25); }
+    70% { border-color: var(--stage-text); }
+}
+
+@keyframes experience-fill {
+    from { transform: scaleX(0); }
+}
