@@ -136,6 +136,7 @@ animations.css (camada de polimento)
 | `site-navigation.js` | Observa as seções logo abaixo do cabeçalho com `IntersectionObserver` e atualiza `aria-current="true"` no menu. Mede a altura real do cabeçalho com `ResizeObserver`. |
 | `theme-toggle.js` | Alterna o tema, persiste a escolha em `localStorage`, acompanha a preferência do sistema até uma escolha manual e sincroniza abas. Usa View Transitions com revelação circular quando disponível. |
 | `scroll-animations.js` | Monta e desmonta os palcos. Carrega Three.js r128 ao chegar ao palco do Salom em uma tela compatível. |
+| `scroll-reveal.js` | Revela uma vez os alvos `data-reveal` ao rolar. Observa novas inserções e libera imediatamente os destinos de âncoras e os elementos que recebem foco. |
 | `timeline-scroll.js` | Mantém a bolinha no marcador durante a leitura de cada experiência e suaviza o avanço entre elas. Mede as experiências e os marcadores quando o layout muda. |
 | `projects.js` | Gera cards e painéis a partir de `#project-template`. Controla seleção, histórico, foco, setas, indicadores e swipe. |
 | `digital-rain.js` | Desenha o fundo do hero em um canvas 2D decorativo, carregado com `defer`. |

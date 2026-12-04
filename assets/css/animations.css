@@ -36,8 +36,7 @@
         }
     }
 
-    /* Entrada da janela Sobre e dos cards do Salom Finance */
-    .about__window.about-in-view,
+    /* Entrada dos cards do Salom Finance */
     .sf-mini.sf-in-view > :not(.sf-confetti) {
         animation: card-in .43s ease-out both;
     }
@@ -46,6 +45,50 @@
         from {
             opacity: .58;
             transform: translateY(.4rem);
+        }
+    }
+}
+
+/* Revelação da página por rolagem */
+:root {
+    --reveal-offset: 20px;
+    --reveal-duration: 600ms;
+    --reveal-easing: cubic-bezier(.22, 1, .36, 1);
+    --reveal-threshold: .15;
+    --reveal-root-margin: 0px 0px -10% 0px;
+    --reveal-stagger: 90ms;
+    --reveal-max-delay: 450ms;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    :is([data-reveal], [data-reveal-part]) {
+        --reveal-travel: var(--reveal-offset);
+    }
+
+    /* Reduz o deslocamento acumulado nos painéis com filhos animados. */
+    [data-reveal="panel"] {
+        --reveal-travel: calc(var(--reveal-offset) * .35);
+    }
+
+    .js-reveal :is(
+        [data-reveal-state="pending"]:not([data-reveal="parts"], :focus-within),
+        [data-reveal-state="pending"][data-reveal="parts"]:not(:focus-within) > [data-reveal-part]
+    ) {
+        opacity: 0;
+    }
+
+    .js-reveal :is(
+        [data-reveal-state="entering"]:not([data-reveal="parts"]),
+        [data-reveal-state="entering"][data-reveal="parts"] > [data-reveal-part]
+    ) {
+        animation: page-scroll-reveal var(--reveal-duration) var(--reveal-easing)
+            min(calc(var(--reveal-index, 0) * var(--reveal-stagger)), var(--reveal-max-delay)) backwards;
+    }
+
+    @keyframes page-scroll-reveal {
+        from {
+            opacity: 0;
+            translate: 0 var(--reveal-travel);
         }
     }
 }

@@ -27,7 +27,8 @@ My Portfolio/
 │   │
 │   └── 📁 js/                             # Scripts JavaScript
 │       ├── site-navigation.js            # Seção ativa e altura do cabeçalho
-│       ├── scroll-animations.js          # Entrada da seção Sobre e palcos
+│       ├── scroll-animations.js          # Palcos das demonstrações
+│       ├── scroll-reveal.js                # Revelação das seções ao rolar
 │       ├── timeline-scroll.js             # Bolinha e brilho na linha do tempo da Experiência
 │       ├── intro.js                      # Sequência e encerramento do terminal
 │       ├── projects.js                   # Vitrine, detalhes e navegação
@@ -47,7 +48,7 @@ My Portfolio/
 
 ## 📏 Tamanho dos Arquivos
 
-`index.html` carrega oito folhas de estilo e oito scripts externos. Cada módulo tem um papel descrito na árvore acima. O currículo é um PDF servido diretamente pela página.
+`index.html` carrega oito folhas de estilo e nove scripts externos. Cada módulo tem um papel descrito na árvore acima. O currículo é um PDF servido diretamente pela página.
 
 ---
 
@@ -77,7 +78,7 @@ My Portfolio/
 
 1. Scripts inline no `<head>` aplicam o tema e decidem se a intro será exibida antes da primeira pintura. O `<head>` também carrega as fontes, os estilos e `intro.js` com `defer`.
 2. O `<main>` contém o hero (`#inicio`), Sobre (`#sobre`), Experiência, Stack, Projetos e Contato. O template dos cards e os templates dos palcos ficam junto de Projetos.
-3. Após o rodapé, `site-navigation.js` observa as seções, e `theme-toggle.js` gerencia a alternância, a persistência e a sincronização do tema. `scroll-animations.js` observa a janela do Sobre e registra os controladores que `projects.js` usa nas demonstrações. `timeline-scroll.js` usa a altura do cabeçalho para posicionar a bolinha na Experiência. `digital-rain.js` carrega com `defer`, e `contact.js` gerencia a cópia dos contatos.
+3. Após o rodapé, `site-navigation.js` observa as seções, e `theme-toggle.js` gerencia a alternância, a persistência e a sincronização do tema. `scroll-animations.js` registra os controladores que `projects.js` usa nas demonstrações. `timeline-scroll.js` posiciona a bolinha na Experiência, e `scroll-reveal.js` revela os alvos marcados ao rolar. `digital-rain.js` carrega com `defer`, e `contact.js` gerencia a cópia dos contatos.
 4. Quando há intro, o evento `portfolio:intro-end` libera a chuva digital e a montagem dos observadores e palcos. A transição usa `header`, `main` e `footer` diretamente e remove as classes de animação ao devolver o foco à marca.
 
 ---
