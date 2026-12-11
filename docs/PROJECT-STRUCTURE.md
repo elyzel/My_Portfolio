@@ -289,8 +289,8 @@ My Portfolio/
 
 ### Para adicionar um projeto:
 
-1. Acrescente o objeto à lista em `assets/js/projects.js` com um ID único.
-2. Use `animacao: null` para mostrar só o painel. O card, o painel, o indicador e o fragmento são gerados a partir da lista.
+1. Acrescente o objeto ao array `PROJETOS` em `assets/js/projects.js` com um ID único e uma categoria.
+2. Preencha os detalhes disponíveis. O card, o diálogo e o link direto são gerados a partir dos dados.
 
 ---
 

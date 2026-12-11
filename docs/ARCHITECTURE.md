@@ -135,10 +135,10 @@ animations.css (camada de polimento)
 |---------|------------------|
 | `site-navigation.js` | Observa as seções logo abaixo do cabeçalho com `IntersectionObserver` e atualiza `aria-current="true"` no menu. Mede a altura real do cabeçalho com `ResizeObserver`. |
 | `theme-toggle.js` | Alterna o tema, persiste a escolha em `localStorage`, acompanha a preferência do sistema até uma escolha manual e sincroniza abas. Usa View Transitions com revelação circular quando disponível. |
-| `scroll-animations.js` | Monta e desmonta os palcos. Carrega Three.js r128 ao chegar ao palco do Salom em uma tela compatível. |
+| `scroll-animations.js` | Define o ponto de início após a intro e contém a lógica dos palcos anteriores. A vitrine atual exibe as apresentações estáticas nos diálogos. |
 | `scroll-reveal.js` | Revela uma vez os alvos `data-reveal` ao rolar. Observa novas inserções e libera imediatamente os destinos de âncoras e os elementos que recebem foco. |
 | `timeline-scroll.js` | Mantém a bolinha no marcador durante a leitura de cada experiência e suaviza o avanço entre elas. Mede as experiências e os marcadores quando o layout muda. |
-| `projects.js` | Gera cards e painéis a partir de `#project-template`. Controla seleção, histórico, foco, setas, indicadores e swipe. |
+| `projects.js` | Gera cards, filtros e detalhes a partir de `PROJETOS`. Controla o carrossel, o histórico e o foco do diálogo. |
 | `digital-rain.js` | Desenha o fundo do hero em um canvas 2D decorativo, carregado com `defer`. |
 | `contact.js` | Delega a cópia dos valores em `data-copy`. Usa Clipboard API em contexto seguro e um `textarea` temporário como alternativa. |
 
@@ -154,10 +154,10 @@ O `ResizeObserver` agenda a medição após 150 ms. `IntersectionObserver` e `vi
 
 #### Estado da seção Projetos
 
-- A vitrine abre por padrão. Selecionar um card abre o painel, e fechar o painel volta à vitrine. Com vários projetos, Anterior e Próximo percorrem a lista de forma circular.
-- `history.pushState` atualiza o fragmento. `popstate` e `hashchange` restauram a seleção. `#salom` continua válido.
-- A abertura foca o título do painel. Esc devolve o foco ao card, e `.project-announcement` anuncia a seleção.
-- O painel entra na direção da navegação em 300 ms. O projeto anterior libera observadores, listeners e WebGL antes da montagem do próximo. Com movimento reduzido, a troca é imediata.
+- O trilho usa Scroll Snap. Um `IntersectionObserver` mede a janela central do trilho e atualiza o contador e os controles.
+- Os filtros recriam o trilho e voltam ao primeiro card. As setas desabilitam nas pontas da lista.
+- `history.pushState` atualiza o fragmento ao abrir ou fechar os detalhes. `popstate` e `hashchange` restauram a seleção. `#salom` continua válido.
+- O diálogo nativo mantém o foco nos detalhes enquanto está aberto e o devolve à ação do card ao fechar. Com movimento reduzido, as transições e o deslocamento suave são desativados.
 
 ---
 

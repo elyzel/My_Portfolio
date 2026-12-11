@@ -16,6 +16,7 @@
     --button-hover-bg: #086957;
     --button-hover-text: #ffffff;
     --accent: #086957;           /* Cor de destaque/acento */
+    --section-glow-strength: 9%;
     
     --rain-color: var(--accent);
     --rain-alpha-scale: .5;
@@ -47,6 +48,7 @@
     --muted: #aec3bc;
     --line: #607b72;
     --accent: #94e4ca;
+    --section-glow-strength: 7%;
     --button-hover-bg: #94e4ca;
     --button-hover-text: #102725;
     --rain-color: var(--mint);

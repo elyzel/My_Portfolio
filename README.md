@@ -27,7 +27,7 @@ A primeira visita da sessão abre uma intro animada de terminal. Use **Pular int
 2. **Sobre** (`#sobre`) — Perfil, trajetória e disponibilidade em uma janela README.
 3. **Experiência** — Histórico profissional.
 4. **Stack** — Linguagens, web, ferramentas, automação e segurança.
-5. **Projetos** — Vitrine de cards do Salom Finance e do SafeVoice. Ao selecionar um card, o painel abre com navegação circular entre os projetos.
+5. **Projetos** — Carrossel com prévia dos vizinhos, filtros por categoria e detalhes em diálogo.
 6. **Contato** — Cards de E-mail e WhatsApp com botões de cópia, seguidos por LinkedIn, GitHub e download do currículo.
 
 ---
@@ -113,7 +113,9 @@ Siga o [**Quick Start Guide**](./docs/QUICK-START.md) para fazer suas primeiras 
 
 ### Projetos Destacados
 
-Use Anterior, Próximo, os indicadores ou as setas do teclado com foco na seção. No celular, deslize horizontalmente no painel. O × e Esc retornam à vitrine. Os links `#projetos/salom`, `#projetos/safevoice` e `#salom` abrem o projeto correspondente. O botão Voltar do navegador restaura a seleção. As demonstrações ficam em **Veja funcionando**, abaixo de cada painel.
+Use Anterior e Próximo, arraste o trilho com o mouse ou deslize na tela. Com foco no trilho, use as setas esquerda e direita, Home ou End. **Ver detalhes** abre o diálogo, que fecha pelo ×, por Esc ou por um clique fora dele. Os links `#projetos/salom`, `#projetos/safevoice` e o endereço antigo `#salom` abrem os projetos diretamente. Quando disponíveis, as demonstrações aparecem em **Veja funcionando**, dentro dos detalhes.
+
+Para adicionar um projeto, edite o array `PROJETOS` em `assets/js/projects.js`. Os filtros são gerados a partir das categorias cadastradas.
 
 #### 🔐 SafeVoice
 - Aplicativo de segurança pessoal
@@ -185,7 +187,7 @@ Edite `index.html`:
 </h1>
 ```
 
-Edite a lista em `assets/js/projects.js` para atualizar projetos. O mesmo template gera os cards e os detalhes.
+Edite `PROJETOS` em `assets/js/projects.js` para atualizar os cards e os detalhes.
 
 **📘 Guia completo**: [CUSTOMIZATION.md](./docs/CUSTOMIZATION.md)
 

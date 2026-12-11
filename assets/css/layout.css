@@ -65,8 +65,22 @@ nav a[aria-current="true"] {
 /* === SEÇÕES === */
 
 .section {
-    padding-block: clamp(3rem, 7vw, 6rem);  /* Espaçamento vertical responsivo */
-    border-top: 1px solid var(--line);
+    padding-block: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+.section.project-showcase {
+    padding-block-start: clamp(3.25rem, 7vw, 6rem);
+}
+
+main > :is(.about, .project-showcase, .contact) {
+    background-image: radial-gradient(
+        ellipse 58% 42% at 50% 42%,
+        color-mix(in srgb, var(--accent) var(--section-glow-strength), transparent),
+        transparent
+    );
+    background-position: center .75rem;
+    background-repeat: no-repeat;
+    background-size: 100% clamp(11rem, 28vw, 22rem);
 }
 
 /* === HERO SECTION === */
@@ -112,7 +126,6 @@ nav a[aria-current="true"] {
 /* === FOOTER === */
 
 footer {
-    border-top: 1px solid var(--line);
     color: var(--muted);
     padding-block: 1.4rem max(1.4rem, env(safe-area-inset-bottom, 0px));
 }

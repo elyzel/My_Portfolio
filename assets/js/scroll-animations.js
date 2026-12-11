@@ -1,6 +1,6 @@
 /**
  * scroll-animations.js
- * Apresentações do SafeVoice, Salom Finance e TableTop Web
+ * Apresentações interativas dos projetos do portfólio
  * Inclui animações 2D (CSS) e 3D (Three.js/WebGL)
  */
 
@@ -725,18 +725,18 @@ function mountSalom(section) {
   };
 }
 
-function mountTabletop(section) {
+function mountProjectGallery(section) {
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   const header = document.querySelector('body > header');
-  const steps = [...section.querySelectorAll('.tabletop-step')];
+  const steps = [...section.querySelectorAll('.project-gallery-step')];
   const titles = steps.map(step => step.querySelector('h4').textContent);
-  const stage = section.querySelector('.tabletop-stage');
-  const screen = stage.querySelector('.tabletop-screen');
-  const previous = stage.querySelector('.tabletop-previous');
-  const next = stage.querySelector('.tabletop-next');
-  const indicator = stage.querySelector('.tabletop-indicator');
-  const announcement = stage.querySelector('.tabletop-announcement');
+  const stage = section.querySelector('.project-gallery-stage');
+  const screen = stage.querySelector('.project-gallery-screen');
+  const previous = stage.querySelector('.project-gallery-previous');
+  const next = stage.querySelector('.project-gallery-next');
+  const indicator = stage.querySelector('.project-gallery-indicator');
+  const announcement = stage.querySelector('.project-gallery-announcement');
   let active = -1;
   let frame = null;
   let slides = [];
@@ -774,7 +774,7 @@ function mountTabletop(section) {
   }
 
   function syncStory() {
-    section.classList.toggle('tabletop-ready', desktopStory.matches);
+    section.classList.toggle('project-gallery-ready', desktopStory.matches);
     stage.hidden = !desktopStory.matches;
     if (stage.hidden) {
       if (frame !== null) cancelAnimationFrame(frame);
@@ -847,5 +847,6 @@ function mountProjectStory(mount, section) {
 const projectStories = {
   safevoice: section => mountProjectStory(mountSafeVoice, section),
   salom: section => mountProjectStory(mountSalom, section),
-  tabletop: section => mountProjectStory(mountTabletop, section)
+  tabletop: section => mountProjectStory(mountProjectGallery, section),
+  logharvest: section => mountProjectStory(mountProjectGallery, section)
 };

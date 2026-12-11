@@ -14,21 +14,21 @@
 
     /* Animação de entrada do título do hero */
     .hero h1 span {
-        animation: title-in .6s ease-out both;
+        animation: title-in .38s ease-out both;
     }
 
     .hero h1 span:nth-child(2) {
-        animation-delay: .09s;
+        animation-delay: .06s;
     }
 
     .hero h1 span:nth-child(3) {
-        animation-delay: .18s;
+        animation-delay: .12s;
     }
 
     @keyframes title-in {
         from {
             opacity: 0;
-            transform: translateY(.28em);
+            transform: translateY(.16em);
         }
         to {
             opacity: 1;
@@ -51,13 +51,13 @@
 
 /* Revelação da página por rolagem */
 :root {
-    --reveal-offset: 20px;
-    --reveal-duration: 600ms;
+    --reveal-offset: 12px;
+    --reveal-duration: 350ms;
     --reveal-easing: cubic-bezier(.22, 1, .36, 1);
     --reveal-threshold: .15;
     --reveal-root-margin: 0px 0px -10% 0px;
-    --reveal-stagger: 90ms;
-    --reveal-max-delay: 450ms;
+    --reveal-stagger: 40ms;
+    --reveal-max-delay: 120ms;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {

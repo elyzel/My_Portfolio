@@ -42,11 +42,12 @@
     for (const section of sections) observer.observe(section);
   }
 
-  // Em telas altas, Contato pode terminar antes de alcançar a faixa no topo.
+  // O rodapé quase inteiro visível indica o fim da página, inclusive com arredondamento subpixel.
+  const footerThreshold = .99;
   new IntersectionObserver(([entry]) => {
-    footerVisible = entry.intersectionRatio >= 1;
+    footerVisible = entry.intersectionRatio >= footerThreshold;
     updateActive();
-  }, { threshold: 1 }).observe(document.querySelector('body > footer'));
+  }, { threshold: footerThreshold }).observe(document.querySelector('body > footer'));
 
   observeSections();
   new ResizeObserver(observeSections).observe(header);

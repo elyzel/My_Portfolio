@@ -212,24 +212,22 @@ body {
 
 ## 📂 Adicionando Novos Projetos
 
-Acrescente um objeto à lista `projects` em `assets/js/projects.js`. A seção suporta até cinco entradas. A ordem da lista determina a sequência das setas, do swipe e dos indicadores.
+Acrescente um objeto ao array `PROJETOS` em `assets/js/projects.js`. A ordem do array determina a sequência do carrossel.
 
 ```js
 {
   id: 'novo-projeto',
   titulo: 'Novo projeto',
+  categoria: 'Dev',
   resumo: 'Uma linha para a vitrine.',
-  chips: ['Python'],
-  descricao: ['Descrição apresentada no painel.'],
   stack: ['Python'],
-  funcionalidades: ['Funcionalidade do projeto.'],
-  github: null,
-  demo: null,
-  animacao: null
+  repo: 'https://github.com/usuario/repositorio',
+  problema: 'Problema que motivou o projeto.',
+  solucao: 'Como o projeto aborda o problema.'
 }
 ```
 
-Use um `id` único para o link `#projetos/novo-projeto`. Campos como `logo`, `problema`, `meuPapel`, `decisoesTecnicas`, `status`, `ano`, `destaque` e `dados` aparecem quando preenchidos. Use `github: null` para mostrar “Repositório privado” e `animacao: null` para exibir só o painel. A página abre na vitrine. Cada card ou link direto abre o painel correspondente.
+Use um `id` único para o link `#projetos/novo-projeto` e uma das categorias Segurança, Automação, Mobile ou Dev. Preencha `demo`, `aprendizado` e os demais detalhes quando houver dados. Para adicionar uma imagem, informe `capa`, `larguraCapa` e `alturaCapa`. O campo `matiz` ajusta o gradiente usado na ausência de uma imagem.
 
 ---
 
@@ -261,11 +259,11 @@ Para clarear ou enfraquecer a chuva por tema, ajuste `--rain-alpha-scale` em `va
 
 ### Desabilitando Animações
 
-Defina `animacao: null` no projeto para remover **Veja funcionando** daquela entrada. Emule `prefers-reduced-motion: reduce` no navegador para testar os palcos 2D estáticos.
+O campo opcional `apresentacao` liga o projeto a um template `story-*` de **Veja funcionando**. Emule `prefers-reduced-motion: reduce` no navegador para testar o carrossel sem transições.
 
 ### Ajustando Velocidade das Animações
 
-A entrada do painel dura 300 ms em `projects.js`. As transições de `.button` ficam em `components.css`. Os tokens `--button-hover-bg` e `--button-hover-text` em `variables.css` definem as cores dos primários no hover e no foco dos dois temas.
+As transições dos cards e da barra de progresso duram 450 ms em `projects.css`. As transições de `.button` ficam em `components.css`. Os tokens `--button-hover-bg` e `--button-hover-text` em `variables.css` definem as cores dos primários no hover e no foco dos dois temas.
 
 ### Criando Nova Animação
 
@@ -324,9 +322,9 @@ A entrada do painel dura 300 ms em `projects.js`. As transições de `.button` f
 
 `--header` em `variables.css` define a altura mínima de referência. O cabeçalho pode crescer quando o menu quebra. `site-navigation.js` mede a altura real para posicionar âncoras e palcos sticky.
 
-### Grid de Projetos
+### Carrossel de Projetos
 
-Ajuste `.project-cards` em `projects.css` para alterar a grade da vitrine. `.project-detail-slot` controla a largura do painel e `.project-body` controla as colunas. Até 42rem, o conteúdo usa uma coluna.
+Ajuste `.project-carousel-viewport` em `projects.css` para alterar a largura da vitrine. `--card-width` controla a largura do card, e `.project-detail` controla as dimensões do diálogo.
 
 ### Espaçamento Entre Seções
 
