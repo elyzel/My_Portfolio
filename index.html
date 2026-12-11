@@ -579,7 +579,7 @@
                     <div class="project-detail-slot" id="project-detail-slot" hidden></div>
                 </div>
                 <section class="project-animation-slot" aria-labelledby="project-animation-title" hidden>
-                    <h4 id="project-animation-title">Veja funcionando</h4>
+                    <h3 id="project-animation-title">Veja funcionando</h3>
                     <div class="project-animation-stage"></div>
                 </section>
                 <p class="project-announcement" aria-live="polite"></p>
@@ -616,6 +616,42 @@
                         <a class="button project-demo" hidden>Ver demo</a>
                     </div>
                 </article>
+            </div>
+        </template>
+
+        <template id="story-tabletop">
+            <div class="tabletop-story">
+                <ol class="tabletop-steps" role="list">
+                    <li class="tabletop-step">
+                        <h4>Início do exercício</h4>
+                        <p>Identifique-se para começar a simulação.</p>
+                        <img class="tabletop-image" src="assets/img/projects/tabletop/inicio.webp" width="1600" height="785" loading="lazy" decoding="async" alt="Tela de entrada do TableTop com campo para o nome e botão Começar.">
+                    </li>
+                    <li class="tabletop-step">
+                        <h4>O incidente</h4>
+                        <p>Um e-mail suspeito dá início ao cenário simulado.</p>
+                        <img class="tabletop-image" src="assets/img/projects/tabletop/incidente.webp" width="1600" height="779" loading="lazy" decoding="async" alt="Caixa de entrada com uma notificação de novo e-mail e uma mensagem suspeita de cobrança.">
+                    </li>
+                    <li class="tabletop-step">
+                        <h4>Fase 1 · Contenção</h4>
+                        <p>Escolha como responder ao incidente e acompanhe o risco, o tempo e os objetivos.</p>
+                        <img class="tabletop-image" src="assets/img/projects/tabletop/fase-1.webp" width="1600" height="778" loading="lazy" decoding="async" alt="Área de trabalho simulada com ações de resposta a incidentes e indicadores de risco, tempo e pontuação.">
+                    </li>
+                    <li class="tabletop-step">
+                        <h4>Fase 2 · Investigação</h4>
+                        <p>Compare evidências de três servidores fictícios e registre suas conclusões.</p>
+                        <img class="tabletop-image" src="assets/img/projects/tabletop/fase-2.webp" width="1600" height="786" loading="lazy" decoding="async" alt="Painel de investigação com cartões dos três servidores, contador de perguntas e botão para abrir o caderno.">
+                    </li>
+                </ol>
+                <div class="tabletop-stage" hidden>
+                    <div class="tabletop-screen" aria-hidden="true"></div>
+                    <div class="tabletop-controls" role="group" aria-label="Navegar pelas capturas do TableTop Web">
+                        <button class="button tabletop-previous" type="button" aria-label="Imagem anterior" aria-disabled="true"><span aria-hidden="true">‹</span></button>
+                        <p class="tabletop-indicator"></p>
+                        <button class="button tabletop-next" type="button" aria-label="Próxima imagem"><span aria-hidden="true">›</span></button>
+                    </div>
+                    <p class="project-announcement tabletop-announcement" aria-live="polite"></p>
+                </div>
             </div>
         </template>
 

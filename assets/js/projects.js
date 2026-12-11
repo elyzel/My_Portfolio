@@ -1,6 +1,28 @@
 (() => {
   const projects = [
     {
+      id: 'tabletop',
+      titulo: 'TableTop Web',
+      capa: 'assets/img/projects/tabletop/fase-2-capa.webp',
+      resumo: 'Simulador de resposta a incidentes em duas fases. Tome decisões de contenção, analise evidências e identifique o servidor comprometido.',
+      chips: ['HTML', 'CSS', 'JavaScript'],
+      descricao: [
+        'Exercício interativo para praticar resposta a incidentes de segurança. Você assume a investigação desde o primeiro alerta até a análise das evidências.'
+      ],
+      stack: ['HTML', 'CSS', 'JavaScript'],
+      funcionalidades: [
+        'Escolha ações de contenção em uma estação de trabalho simulada e acompanhe o risco, o tempo e a pontuação.',
+        'Investigue três servidores fictícios e registre suas conclusões no caderno.',
+        'Consulte o relatório final depois de identificar corretamente o servidor comprometido.'
+      ],
+      status: 'Simulação interativa',
+      dados: 'Cenário fictício',
+      github: 'https://github.com/elyzel/TableTop_Web',
+      demo: 'https://tabletop-two-phi.vercel.app/',
+      rotuloDemo: 'Jogar TableTop',
+      animacao: 'tabletop'
+    },
+    {
       id: 'salom',
       titulo: 'Salom Finance',
       logo: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v22h22M9 21l6-7 5 3 7-10m-6 0h6v6"/></svg>',
@@ -106,8 +128,21 @@
     button.setAttribute('aria-labelledby', cardTitle.id);
     button.setAttribute('aria-controls', panel.id);
     logo.setAttribute('aria-hidden', 'true');
-    if (project.logo) logo.innerHTML = project.logo;
-    else logo.textContent = project.titulo.split(/\s+/).slice(0, 2).map(word => word[0]).join('');
+    if (project.capa) {
+      const cover = document.createElement('img');
+      cover.className = 'project-cover';
+      cover.alt = '';
+      cover.width = 960;
+      cover.height = 480;
+      cover.loading = 'lazy';
+      cover.decoding = 'async';
+      cover.src = project.capa;
+      logo.replaceWith(cover);
+    } else if (project.logo) {
+      logo.innerHTML = project.logo;
+    } else {
+      logo.textContent = project.titulo.split(/\s+/).slice(0, 2).map(word => word[0]).join('');
+    }
 
     const summary = item.querySelector('.project-summary');
     const chips = item.querySelector('.project-chips');
@@ -176,6 +211,13 @@
     if (project.demo) {
       demo.href = project.demo;
       demo.hidden = false;
+      if (project.rotuloDemo) {
+        demo.textContent = project.rotuloDemo;
+        demo.classList.add('primary');
+        github.classList.remove('primary');
+        demo.parentElement.classList.add('project-actions-demo-first');
+        demo.parentElement.prepend(demo);
+      }
     }
 
     cardList.append(item);
@@ -300,7 +342,8 @@
   previousButton.addEventListener('click', () => move(-1));
   nextButton.addEventListener('click', () => move(1));
   showcase.addEventListener('keydown', event => {
-    if (!active || entries.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.defaultPrevented || !active || entries.length < 2 ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       move(event.key === 'ArrowLeft' ? -1 : 1);

@@ -1,6 +1,6 @@
 /**
  * scroll-animations.js
- * TODAS as animações do portfólio (SafeVoice e Salom Finance)
+ * Apresentações do SafeVoice, Salom Finance e TableTop Web
  * Inclui animações 2D (CSS) e 3D (Three.js/WebGL)
  */
 
@@ -725,6 +725,112 @@ function mountSalom(section) {
   };
 }
 
+function mountTabletop(section) {
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  const header = document.querySelector('body > header');
+  const steps = [...section.querySelectorAll('.tabletop-step')];
+  const titles = steps.map(step => step.querySelector('h4').textContent);
+  const stage = section.querySelector('.tabletop-stage');
+  const screen = stage.querySelector('.tabletop-screen');
+  const previous = stage.querySelector('.tabletop-previous');
+  const next = stage.querySelector('.tabletop-next');
+  const indicator = stage.querySelector('.tabletop-indicator');
+  const announcement = stage.querySelector('.tabletop-announcement');
+  let active = -1;
+  let frame = null;
+  let slides = [];
+
+  function readingLine() {
+    return (header.getBoundingClientRect().bottom + innerHeight) / 2;
+  }
+
+  function showStep(index) {
+    if (index === active) return;
+
+    if (active >= 0) {
+      steps[active].removeAttribute('aria-current');
+      slides[active].hidden = true;
+    }
+    active = index;
+    steps[index].setAttribute('aria-current', 'step');
+    slides[index].hidden = false;
+    indicator.textContent = (index + 1) + ' de ' + steps.length + ' · ' + titles[index];
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === steps.length - 1));
+  }
+
+  function updateStory() {
+    frame = null;
+    const line = readingLine();
+    const index = steps.findLastIndex(step => step.getBoundingClientRect().top <= line);
+    showStep(Math.max(0, index));
+  }
+
+  function scheduleStory() {
+    if (!stage.hidden && !options.signal.aborted && frame === null) {
+      frame = requestAnimationFrame(updateStory);
+    }
+  }
+
+  function syncStory() {
+    section.classList.toggle('tabletop-ready', desktopStory.matches);
+    stage.hidden = !desktopStory.matches;
+    if (stage.hidden) {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      steps[active]?.removeAttribute('aria-current');
+      if (active >= 0) slides[active].hidden = true;
+      active = -1;
+      return;
+    }
+
+    if (!slides.length) {
+      slides = steps.map(step => {
+        const image = step.querySelector('img').cloneNode();
+        image.alt = '';
+        image.loading = 'eager';
+        image.hidden = true;
+        return image;
+      });
+      screen.append(...slides);
+    }
+    updateStory();
+  }
+
+  function move(direction) {
+    const index = active + direction;
+    if (active < 0 || !steps[index]) return;
+
+    const bounds = steps[index].getBoundingClientRect();
+    scrollBy({ top: bounds.top + bounds.height / 2 - readingLine(), behavior: 'instant' });
+    showStep(index);
+    announcement.textContent = indicator.textContent;
+  }
+
+  previous.addEventListener('click', () => move(-1), options);
+  next.addEventListener('click', () => move(1), options);
+  stage.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  }, options);
+  desktopStory.addEventListener('change', syncStory, options);
+  addEventListener('scroll', scheduleStory, { ...options, passive: true });
+  addEventListener('resize', scheduleStory, options);
+  addEventListener('pageshow', scheduleStory, options);
+  const layoutObserver = observeStoryLayout(section, scheduleStory);
+  syncStory();
+
+  return () => {
+    listeners.abort();
+    layoutObserver.disconnect();
+    if (frame !== null) cancelAnimationFrame(frame);
+  };
+}
+
 function mountProjectStory(mount, section) {
   const pending = new AbortController();
   let unmount;
@@ -740,5 +846,6 @@ function mountProjectStory(mount, section) {
 
 const projectStories = {
   safevoice: section => mountProjectStory(mountSafeVoice, section),
-  salom: section => mountProjectStory(mountSalom, section)
+  salom: section => mountProjectStory(mountSalom, section),
+  tabletop: section => mountProjectStory(mountTabletop, section)
 };
