@@ -944,6 +944,135 @@
     color: var(--muted);
 }
 
+.project-detail-summary {
+    font-size: 1.125rem;
+}
+
+.project-capabilities {
+    display: grid;
+    gap: .75rem;
+    margin: .6rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-capabilities li {
+    padding: .9rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--bg);
+}
+
+.project-capabilities h5 {
+    margin: 0 0 .25rem;
+    font: 700 1rem/1.35 var(--display);
+}
+
+.project-capabilities p,
+.project-profile-callout p {
+    color: var(--muted);
+}
+
+.project-profile {
+    min-width: 0;
+}
+
+.project-profile-callout {
+    margin-top: .6rem;
+    padding: 1rem;
+    border-inline-start: .2rem solid var(--accent);
+    border-radius: .5rem;
+    background: var(--bg);
+}
+
+.project-profile-callout dl {
+    display: grid;
+    gap: .25rem .9rem;
+    margin: 0 0 .65rem;
+}
+
+.project-profile-callout dd {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.project-profile-guidance {
+    display: grid;
+    gap: .4rem;
+    margin: .9rem 0;
+    padding-inline-start: 1.25rem;
+}
+
+.project-compare {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+}
+
+.project-compare:focus-visible {
+    outline-offset: -3px;
+}
+
+.project-compare table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: .9rem;
+}
+
+.project-compare caption,
+.project-compare :is(th, td) {
+    padding: .65rem;
+}
+
+.project-compare caption,
+.project-compare th {
+    text-align: start;
+}
+
+.project-compare caption {
+    font-weight: 700;
+}
+
+.project-compare :is(th, td) {
+    border-block-start: 1px solid var(--line);
+}
+
+.project-compare thead th:last-child {
+    color: var(--accent);
+    background: var(--bg);
+}
+
+.project-compare td {
+    text-align: center;
+}
+
+.project-compare-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (width > 42rem) {
+    .project-capabilities,
+    .project-profile-callout dl {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 42rem) {
+    .project-profile-callout dt:not(:first-child) {
+        margin-top: .4rem;
+    }
+}
+
 .project-actions {
     display: flex;
     flex-wrap: wrap;
@@ -952,6 +1081,93 @@
 
 .project-detail-presentation > h4 {
     margin-bottom: .8rem;
+}
+
+.project-gallery {
+    min-width: 0;
+}
+
+.project-gallery-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+    margin: .5rem 0 0;
+    padding: .3rem;
+    list-style: none;
+}
+
+.project-gallery-thumbnail {
+    display: grid;
+    width: 100%;
+    min-height: 2.75rem;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    text-align: start;
+    cursor: zoom-in;
+}
+
+.project-gallery-thumbnail img,
+.project-gallery-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.project-gallery-thumbnail span {
+    padding: .45rem .7rem;
+    font-weight: 600;
+}
+
+.project-gallery-viewer {
+    width: min(calc(100% - 1.5rem), 78rem);
+    max-height: calc(100svh - 1.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(.75rem, 2vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    background: var(--panel);
+    color: var(--ink);
+}
+
+.project-gallery-viewer::backdrop {
+    background: color-mix(in srgb, var(--stage) 75%, transparent);
+}
+
+.project-gallery-viewer h5 {
+    align-self: center;
+    margin: 0;
+    font: 700 1.125rem/1.35 var(--display);
+}
+
+.project-gallery-frame {
+    margin-top: .75rem;
+}
+
+.project-gallery-frame img {
+    max-height: calc(100svh - 8rem);
+    object-fit: contain;
+}
+
+@media (max-width: 42rem) {
+    .project-gallery-list {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 85%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: .3rem;
+    }
+
+    .project-gallery-list li {
+        scroll-snap-align: start;
+    }
 }
 
 .project-gallery-steps {

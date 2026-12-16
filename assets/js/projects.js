@@ -34,12 +34,57 @@
       id: 'nexuslog',
       titulo: 'NexusLog',
       categoria: 'Segurança',
-      resumo: 'Analisa arquivos CSV, JSON, TXT e EVTX localmente no navegador e relaciona achados aos registros de origem.',
-      stack: ['TypeScript', 'React', 'Rust', 'WebAssembly', 'Web Workers'],
+      resumo: 'Consolida logs e inventários do LogHarvest em um relatório interativo para reconstruir a sequência de um incidente e consultar os registros que sustentam cada indício.',
+      stack: ['React', 'TypeScript', 'Vite', 'Web Workers', 'WebAssembly (Rust/EVTX)', 'Vitest', 'Vercel'],
+      capa: 'assets/img/projects/nexuslog/nexuslog-timeline.webp',
+      altCapa: 'Linha do tempo do NexusLog com filtros globais e eventos fictícios agrupados por categoria.',
+      larguraCapa: 1424,
+      alturaCapa: 712,
       matiz: 188,
       repo: 'https://github.com/elyzel/NexusLog',
-      problema: 'Logs de origens diferentes dificultam a leitura conjunta dos eventos e das evidências.',
-      solucao: 'Usei um Web Worker para importar arquivos e WebAssembly para interpretar EVTX. O painel exibe os achados, os registros associados e a cobertura das regras.'
+      demo: 'https://nexuslogs-sage.vercel.app/',
+      problema: 'Investigar um incidente exige cruzar eventos, inventários e contas espalhados em vários arquivos e formatos. A ausência de um dado pode indicar que o evento não aconteceu ou que a fonte não foi coletada.',
+      solucao: 'O NexusLog lê o pacote de coleta no navegador, sem enviar os arquivos a servidores. Normaliza os registros, aplica regras de detecção e apresenta os resultados em abas interligadas, com acesso à evidência de origem e à cobertura da coleta.',
+      capacidades: [
+        ['Linha do tempo da atividade', 'Organiza eventos em ordem cronológica e permite filtrar por período, host, usuário e IP. Ao abrir um registro, é possível consultar os eventos anteriores e posteriores.'],
+        ['Inventário dos hosts', 'Lista processos, softwares e versões, serviços, tarefas agendadas e conexões de rede, conforme a coleta. Cada observação indica o horário de captura e o arquivo de origem.'],
+        ['Contas, grupos e privilégios', 'Mostra contas locais e membros dos grupos coletados. Destaca quem pertence ao grupo Administradores de forma direta ou por meio de um grupo local aninhado.'],
+        ['Indícios e MITRE ATT&CK', 'Sinaliza falhas repetidas de autenticação, limpeza de logs e criação de serviços ou tarefas. Associa a tática ou técnica quando há correspondência.'],
+        ['Detalhes e evidências dos incidentes', 'Mostra o que acionou cada regra, a severidade, o período e os registros de origem. Permite fixar evidências e exportar uma narrativa em Markdown.'],
+        ['Entidades e histórico de navegação', 'Permite investigar usuários, IPs, hosts e processos. Separa eventos de inventários. Na aba Navegação, dá para buscar visitas e downloads por domínio ou URL e abrir o registro na linha do tempo.'],
+        ['Cobertura e integridade da coleta', 'Identifica fontes coletadas, vazias ou com falha e verifica os hashes SHA-256 declarados no pacote forense.']
+      ],
+      perfisColeta: {
+        perfis: ['Acesso e autenticação', 'Persistência e execução', 'Completo'],
+        perguntas: ['Quem entrou?', 'O que rodou?', 'As duas perguntas no mesmo caso'],
+        nota: 'Em qualquer perfil, a aba Cobertura mostra quais fontes foram efetivamente coletadas.',
+        orientacoes: [
+          'Use Acesso e autenticação para investigar quem acessou a máquina ou quais contas são administradoras. O perfil também abrange visitas e downloads.',
+          'Use Persistência e execução para investigar o que foi executado ou configurado para voltar a rodar, como processos, scripts, serviços e tarefas, e consultar versões de software.',
+          'Use Completo para reconstruir um incidente de ponta a ponta e cruzar, por exemplo, um logon, um download e a execução de um processo.',
+          'Com pouco tempo, comece pela Triagem no perfil correspondente. Ela prioriza dados voláteis. Use a profundidade Completa para obter histórico de navegação, membros de grupos e versões de software.'
+        ],
+        comparacao: [
+          ['Linha do tempo e detalhes dos eventos coletados', true, true, true],
+          ['Logons, falhas de autenticação e sessões RDP', true, false, true],
+          ['Contas locais, grupos e membros de Administradores', true, false, true],
+          ['Histórico de visitas e downloads de navegadores', true, false, true],
+          ['Inventário de conexões TCP', true, true, true],
+          ['Inventário de processos e softwares instalados', false, true, true],
+          ['Serviços, tarefas agendadas e atividade de PowerShell', false, true, true],
+          ['Indícios com mapeamento MITRE ATT&CK', 'Conforme os eventos de acesso', 'Conforme os eventos de execução', 'Conforme as evidências dos dois perfis'],
+          ['Manifesto da coleta e verificação SHA-256', true, true, true]
+        ]
+      },
+      galeria: [
+        { src: 'assets/img/projects/nexuslog/nexuslog-entidades.webp', largura: 1440, altura: 960, legenda: 'Entidades', alt: 'Lista de usuários fictícios com contagem de registros e primeiro e último avistamento.' },
+        { src: 'assets/img/projects/nexuslog/nexuslog-visao-geral.webp', largura: 1440, altura: 960, legenda: 'Visão geral', alt: 'Resumo de eventos, indícios por severidade, hosts, usuários, cobertura da coleta e mapa de calor por fonte.' },
+        { src: 'assets/img/projects/nexuslog/nexuslog-tempo.webp', largura: 1440, altura: 960, legenda: 'Atividade no período', alt: 'Configuração de fusos e gráfico de eventos e indícios ao longo do período analisado.' },
+        { src: 'assets/img/projects/nexuslog/nexuslog-achados.webp', largura: 1440, altura: 960, legenda: 'Achados', alt: 'Tabela de indícios fictícios com filtros de severidade e regra, e horário de início em UTC.' },
+        { src: 'assets/img/projects/nexuslog/nexuslog-inventario.webp', largura: 1440, altura: 960, legenda: 'Inventário', alt: 'Inventário do caso fictício com tarefas, processos e serviços, indicadores e acesso ao registro de origem.' },
+        { src: 'assets/img/projects/nexuslog/nexuslog-cobertura.webp', largura: 1440, altura: 960, legenda: 'Cobertura', alt: 'Tabela de cobertura com status, quantidade de registros e intervalo observado por fonte.' },
+        { src: 'assets/img/projects/nexuslog/nexuslog-navegacao.webp', largura: 1440, altura: 960, legenda: 'Navegação', alt: 'Download fictício com filtros de tipo, domínio e navegador e acesso ao registro na linha do tempo.' }
+      ]
     },
     {
       id: 'safevoice',
@@ -127,7 +172,7 @@
     cover.style.setProperty('--h', project.matiz ?? 157);
     if (project.capa) {
       const image = element(cover, 'img', '', 'project-cover');
-      image.alt = '';
+      image.alt = project.altCapa ?? '';
       image.draggable = false;
       image.width = project.larguraCapa;
       image.height = project.alturaCapa;
@@ -233,16 +278,122 @@
     element(section, 'p', content);
   }
 
+  function renderCapabilities(capabilities) {
+    const section = element(dialogBody, 'section');
+    element(section, 'h4', 'Capacidades');
+    const list = element(section, 'ul', '', 'project-capabilities');
+    for (const [title, description] of capabilities) {
+      const item = element(list, 'li');
+      element(item, 'h5', title);
+      element(item, 'p', description);
+    }
+  }
+
+  function renderCollectionProfiles(collection) {
+    const section = element(dialogBody, 'section', '', 'project-profile');
+    element(section, 'h4', 'Qual perfil de coleta usar?');
+    const callout = element(section, 'div', '', 'project-profile-callout');
+    const profiles = element(callout, 'dl');
+    collection.perguntas.forEach((question, index) => {
+      element(profiles, 'dt', question);
+      element(profiles, 'dd', collection.perfis[index]);
+    });
+    element(callout, 'p', collection.nota);
+
+    const guidance = element(section, 'ul', '', 'project-profile-guidance');
+    collection.orientacoes.forEach(item => element(guidance, 'li', item));
+
+    const compare = element(section, 'div', '', 'project-compare');
+    compare.tabIndex = 0;
+    compare.setAttribute('role', 'region');
+    const table = element(compare, 'table');
+    const caption = element(table, 'caption', 'Comparação dos perfis na profundidade de coleta Completa');
+    caption.id = 'project-compare-caption';
+    compare.setAttribute('aria-labelledby', caption.id);
+    const headers = element(element(table, 'thead'), 'tr');
+    for (const label of ['Recurso', ...collection.perfis]) {
+      element(headers, 'th', label).scope = 'col';
+    }
+    const body = element(table, 'tbody');
+    for (const [resource, ...values] of collection.comparacao) {
+      const row = element(body, 'tr');
+      element(row, 'th', resource).scope = 'row';
+      for (const value of values) {
+        const cell = element(row, 'td');
+        if (typeof value === 'boolean') {
+          element(cell, 'span', value ? '✓' : '—').setAttribute('aria-hidden', 'true');
+          element(cell, 'span', value ? 'Incluído' : 'Não incluído', 'project-compare-label');
+        } else {
+          cell.textContent = value;
+        }
+      }
+    }
+  }
+
+  function addGalleryImage(parent, capture) {
+    const image = element(parent, 'img');
+    image.width = capture.largura;
+    image.height = capture.altura;
+    image.alt = capture.alt;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.src = capture.src;
+    return image;
+  }
+
+  function renderGallery(captures) {
+    const section = element(dialogBody, 'section', '', 'project-gallery');
+    element(section, 'h4', 'Galeria de capturas');
+    const list = element(section, 'ul', '', 'project-gallery-list');
+    list.setAttribute('role', 'list');
+    const viewer = element(section, 'dialog', '', 'project-gallery-viewer');
+    const header = element(viewer, 'div', '', 'project-detail-head');
+    const title = element(header, 'h5');
+    title.id = 'project-gallery-preview-title';
+    viewer.setAttribute('aria-labelledby', title.id);
+    const close = element(header, 'button', 'Fechar', 'button');
+    close.type = 'button';
+    close.autofocus = true;
+    close.addEventListener('click', () => viewer.close());
+    const frame = element(viewer, 'div', '', 'project-gallery-frame');
+    let opener;
+    viewer.addEventListener('close', () => {
+      if (dialog.open) opener?.focus({ preventScroll: true });
+    });
+
+    for (const capture of captures) {
+      const item = element(list, 'li');
+      const button = element(item, 'button', '', 'project-gallery-thumbnail');
+      button.type = 'button';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-label', 'Ampliar ' + capture.legenda);
+      addGalleryImage(button, capture);
+      element(button, 'span', capture.legenda);
+      button.addEventListener('click', () => {
+        opener = button;
+        title.textContent = capture.legenda;
+        frame.replaceChildren();
+        addGalleryImage(frame, capture);
+        viewer.showModal();
+        viewer.scrollTop = 0;
+      });
+    }
+  }
+
   function openDetails(project, trigger) {
     if (visibleProject?.id === project.id && dialog.open) return;
     visibleProject = project;
     returnFocus = trigger;
     dialogTitle.textContent = project.titulo;
     dialogBody.replaceChildren();
+    if (project.capacidades) element(dialogBody, 'p', project.resumo, 'project-detail-summary');
     detailGroup('Problema', project.problema);
     detailGroup('Solução', project.solucao);
     detailGroup('Aprendizado', project.aprendizado);
     if (project.stack?.length) detailGroup('Tecnologias', project.stack.join(' · '));
+    if (project.capacidades) renderCapabilities(project.capacidades);
+    if (project.perfisColeta) renderCollectionProfiles(project.perfisColeta);
+    if (project.galeria?.length) renderGallery(project.galeria);
 
     if (project.demo || project.repo) {
       const actions = element(dialogBody, 'div', '', 'project-actions');

@@ -56,6 +56,16 @@ build/
 .env.test.local
 .env.production.local
 
+# Capturas locais do NexusLog com dados de coleta reais
+/assets/img/projects/nexuslog/Achados.png
+/assets/img/projects/nexuslog/Cobertura.png
+/assets/img/projects/nexuslog/Entidades.png
+/assets/img/projects/nexuslog/Gráfico de Período de Atividade.png
+/assets/img/projects/nexuslog/Inventário.png
+/assets/img/projects/nexuslog/Linha do Tempo.png
+/assets/img/projects/nexuslog/Navegação.png
+/assets/img/projects/nexuslog/Página Inicial .png
+
 # Rascunhos e WIP
 drafts/
 wip/
