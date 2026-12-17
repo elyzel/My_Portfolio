@@ -32,19 +32,19 @@
     },
     {
       id: 'nexuslog',
-      titulo: 'NexusLog',
+      titulo: 'Traceback',
       categoria: 'Segurança',
       resumo: 'Consolida logs e inventários do LogHarvest em um relatório interativo para reconstruir a sequência de um incidente e consultar os registros que sustentam cada indício.',
       stack: ['React', 'TypeScript', 'Vite', 'Web Workers', 'WebAssembly (Rust/EVTX)', 'Vitest', 'Vercel'],
-      capa: 'assets/img/projects/nexuslog/nexuslog-timeline.webp',
-      altCapa: 'Linha do tempo do NexusLog com filtros globais e eventos fictícios agrupados por categoria.',
-      larguraCapa: 1424,
-      alturaCapa: 712,
+      capa: 'assets/img/projects/nexuslog/traceback-capa.webp',
+      altCapa: 'Marca Traceback sobre fundo escuro quadriculado.',
+      larguraCapa: 1344,
+      alturaCapa: 756,
       matiz: 188,
       repo: 'https://github.com/elyzel/NexusLog',
       demo: 'https://nexuslogs-sage.vercel.app/',
       problema: 'Investigar um incidente exige cruzar eventos, inventários e contas espalhados em vários arquivos e formatos. A ausência de um dado pode indicar que o evento não aconteceu ou que a fonte não foi coletada.',
-      solucao: 'O NexusLog lê o pacote de coleta no navegador, sem enviar os arquivos a servidores. Normaliza os registros, aplica regras de detecção e apresenta os resultados em abas interligadas, com acesso à evidência de origem e à cobertura da coleta.',
+      solucao: 'O Traceback lê o pacote de coleta no navegador, sem enviar os arquivos a servidores. Normaliza os registros, aplica regras de detecção e apresenta os resultados em abas interligadas, com acesso à evidência de origem e à cobertura da coleta.',
       capacidades: [
         ['Linha do tempo da atividade', 'Organiza eventos em ordem cronológica e permite filtrar por período, host, usuário e IP. Ao abrir um registro, é possível consultar os eventos anteriores e posteriores.'],
         ['Inventário dos hosts', 'Lista processos, softwares e versões, serviços, tarefas agendadas e conexões de rede, conforme a coleta. Cada observação indica o horário de captura e o arquivo de origem.'],
@@ -77,6 +77,7 @@
         ]
       },
       galeria: [
+        { src: 'assets/img/projects/nexuslog/nexuslog-timeline.webp', largura: 1424, altura: 712, legenda: 'Linha do tempo', alt: 'Linha do tempo com filtros globais e eventos fictícios agrupados por categoria.' },
         { src: 'assets/img/projects/nexuslog/nexuslog-entidades.webp', largura: 1440, altura: 960, legenda: 'Entidades', alt: 'Lista de usuários fictícios com contagem de registros e primeiro e último avistamento.' },
         { src: 'assets/img/projects/nexuslog/nexuslog-visao-geral.webp', largura: 1440, altura: 960, legenda: 'Visão geral', alt: 'Resumo de eventos, indícios por severidade, hosts, usuários, cobertura da coleta e mapa de calor por fonte.' },
         { src: 'assets/img/projects/nexuslog/nexuslog-tempo.webp', largura: 1440, altura: 960, legenda: 'Atividade no período', alt: 'Configuração de fusos e gráfico de eventos e indícios ao longo do período analisado.' },
