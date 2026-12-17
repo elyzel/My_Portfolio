@@ -26,22 +26,37 @@
     <script>
         (() => {
             const INTRO_ATIVA = true;
-            if (!INTRO_ATIVA || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const navigation = performance.getEntriesByType('navigation')[0];
+            if (!INTRO_ATIVA || location.hash || navigation?.type === 'back_forward' ||
+                matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const forcar = new URLSearchParams(location.search).get('intro') === '1';
             try {
                 if (!forcar && sessionStorage.getItem('introSeen')) return;
             } catch { /* Armazenamento indisponível. */ }
 
             const root = document.documentElement;
+            const lifecycle = new AbortController();
+            const { signal } = lifecycle;
             root.classList.add('intro-on');
-            document.addEventListener('DOMContentLoaded', () => {
-                if (!root.classList.contains('intro-on')) return;
-                const overlay = document.getElementById('terminal-intro');
-                if (overlay && !overlay.hidden) return;
-                root.classList.remove('intro-on');
-                overlay?.remove();
+            const watchdog = setTimeout(finish, 9000);
+
+            function finish({ focus = true } = {}) {
+                if (signal.aborted) return;
+                clearTimeout(watchdog);
+                lifecycle.abort();
+                document.getElementById('portfolio-intro')?.remove();
+                root.classList.add('intro-complete');
+                root.classList.remove('intro-on', 'intro-revealing');
+                if (focus) document.querySelector('#inicio h1')?.focus({ preventScroll: true });
+                delete window.portfolioIntro;
                 dispatchEvent(new Event('portfolio:intro-end'));
-            }, { once: true });
+            }
+
+            window.portfolioIntro = { finish, signal };
+            document.addEventListener('DOMContentLoaded', () => {
+                if (document.getElementById('portfolio-intro')?.hidden !== false) finish();
+            }, { once: true, signal });
+            addEventListener('pagehide', () => finish({ focus: false }), { once: true, signal });
         })();
     </script>
 
@@ -58,15 +73,32 @@
     <link rel="stylesheet" href="assets/css/experience-scenes.css">
     <link rel="stylesheet" href="assets/css/projects.css?v=215b1775">
     <link rel="stylesheet" href="assets/css/animations.css">
-    <link rel="stylesheet" href="assets/css/intro.css">
-    <script src="assets/js/intro.js" defer></script>
+    <link rel="stylesheet" href="assets/css/intro.css?v=84cfc4f4">
+    <script src="assets/js/intro.js?v=e30106a6" defer></script>
 </head>
 <body>
-    <div class="terminal-intro" id="terminal-intro" role="dialog" aria-modal="true" aria-label="Introdução do portfólio" hidden>
-        <button class="terminal-intro__skip" type="button">Pular intro</button>
-        <div class="terminal-intro__transcript" aria-hidden="true">
-            <div class="terminal-intro__line terminal-intro__line--active terminal-intro__input"><span class="terminal-intro__prompt">$</span> <span class="terminal-intro__command"></span></div>
+    <div class="portfolio-intro" id="portfolio-intro" role="dialog" aria-modal="true" aria-label="Introdução do portfólio. Pressione Esc para fechar." tabindex="-1" hidden>
+        <div class="portfolio-intro__panel portfolio-intro__panel--left" aria-hidden="true"></div>
+        <div class="portfolio-intro__panel portfolio-intro__panel--right" aria-hidden="true"></div>
+        <canvas class="portfolio-intro__rain" aria-hidden="true"></canvas>
+        <div class="portfolio-intro__brand" aria-hidden="true">
+            <svg viewBox="0 0 100 110" focusable="false">
+                <path class="portfolio-intro__shield" pathLength="1" d="M50 6L88 20V54C88 80 70 98 50 104C30 98 12 80 12 54V20Z"/>
+                <g transform="translate(25 36) scale(.8)">
+                    <path class="portfolio-intro__monogram" pathLength="1" d="M22 10H6V50H22M6 30H20"/>
+                    <path class="portfolio-intro__monogram" pathLength="1" d="M32 50V10L44 36L56 10V50"/>
+                </g>
+            </svg>
+            <p class="portfolio-intro__name">Eliseu Marinho</p>
+            <p class="portfolio-intro__motto">Engenharia de Software e Segurança da Informação</p>
         </div>
+        <div class="portfolio-intro__domain" aria-hidden="true">eliseumarinho.dev.br</div>
+        <div class="portfolio-intro__status" aria-hidden="true">
+            <span class="portfolio-intro__message">verificando ambiente</span>
+            <span class="portfolio-intro__count">000</span>
+        </div>
+        <div class="portfolio-intro__progress" aria-hidden="true"></div>
+        <div class="portfolio-intro__seam" aria-hidden="true"></div>
     </div>
 
     <!-- SVG Symbols -->
@@ -127,7 +159,7 @@
         <div class="hero-backdrop">
             <canvas class="hero-rain" aria-hidden="true"></canvas>
             <div class="wrap hero" id="inicio">
-                <h1>
+                <h1 tabindex="-1">
                     <span>Segurança desde</span>
                     <span>a primeira linha</span>
                     <span>de código.</span>
@@ -996,7 +1028,7 @@ k8*X#x9!c@24Q?&</pre>
     <script src="assets/js/experience-scenes.js" defer></script>
     <script src="assets/js/projects.js?v=d3840e51"></script>
     <script src="assets/js/scroll-reveal.js"></script>
-    <script src="assets/js/digital-rain.js" defer></script>
+    <script src="assets/js/digital-rain.js?v=259f7393" defer></script>
     <script src="assets/js/contact.js"></script>
 </body>
 </html>

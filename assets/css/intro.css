@@ -1,142 +1,222 @@
-/**
- * Intro de terminal e transição para o portfólio
- */
+/** Abertura em camadas e entrada do hero original. */
 
-.terminal-intro {
+.intro-on {
+    --intro-surface: color-mix(in srgb, var(--stage) 55%, black);
+    overflow: hidden;
+    background: var(--intro-surface);
+}
+
+.portfolio-intro {
+    --intro-mono: ui-monospace, Consolas, monospace;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    z-index: 10;
+    overflow: clip;
+    overscroll-behavior: contain;
+    color: var(--stage-text);
+    color-scheme: dark;
+}
+
+.portfolio-intro[hidden] {
     display: none;
 }
 
-.intro-on {
-    overflow: hidden;
-    scrollbar-gutter: stable;
-    background: var(--stage);
-}
-
-.intro-on .terminal-intro {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    display: grid;
-    align-content: start;
-    grid-template-rows: auto 1fr;
-    gap: 1.25rem;
-    overflow: auto;
-    overscroll-behavior: contain;
-    padding: max(1rem, var(--safe-top)) max(1.25rem, env(safe-area-inset-right))
-        max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
-    background: var(--stage);
-    color: var(--stage-text);
-    color-scheme: dark;
-    font-family: ui-monospace, Consolas, 'Liberation Mono', monospace;
-}
-
-.terminal-intro__skip {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    justify-self: end;
-    min-height: 44px;
-    padding: .35rem .85rem;
-    border: 1px solid var(--mint);
-    border-radius: .4rem;
-    background: var(--stage);
-    color: var(--mint);
-    font: inherit;
-    cursor: pointer;
-}
-
-.terminal-intro__skip:hover {
-    background: var(--mint);
-    color: var(--stage);
-}
-
-.terminal-intro__skip:focus-visible {
-    outline-color: var(--mint);
-}
-
-.terminal-intro__transcript {
-    align-self: start;
-    width: min(100%, 46rem);
-    margin-block-start: clamp(0rem, 12svh - 2rem, 7rem);
-    margin-inline: auto;
-    font-size: clamp(.9375rem, 2vw, 1.125rem);
-    overflow-wrap: anywhere;
-}
-
-.terminal-intro__line {
-    min-height: 1.6em;
-    white-space: pre-wrap;
-}
-
-.terminal-intro__prompt,
-.terminal-intro__status {
-    color: var(--mint);
-}
-
-.terminal-intro__title {
-    min-height: 1.2em;
-    color: var(--mint);
-    font: 800 clamp(1.6rem, 5vw, 3rem)/1.2 var(--display);
-}
-
-.terminal-intro__input {
-    position: relative;
-}
-
-.terminal-intro__line--active::after {
-    content: '';
-    display: inline-block;
-    width: .55em;
-    height: 1em;
-    margin-inline-start: .1em;
-    background: var(--mint);
-    vertical-align: -.12em;
-    animation: terminal-blink 1s steps(1) infinite;
-}
-
-.terminal-intro__input::after {
+.portfolio-intro__panel {
     position: absolute;
-    top: .3em;
-    left: 2ch;
-    transform: translateX(var(--terminal-command-width, 0ch));
+    inset-block: 0;
+    width: calc(50% + .5px);
+    background: var(--intro-surface);
+    transition: transform var(--intro-open) cubic-bezier(.76, 0, .24, 1);
 }
 
-/* O título do hero começa junto com a revelação do site. */
-.intro-on:not(.intro-leaving) .hero h1 span {
-    animation: none;
+.portfolio-intro__panel--left {
+    left: 0;
+}
+
+.portfolio-intro__panel--right {
+    right: 0;
+}
+
+.portfolio-intro.is-opening .portfolio-intro__panel--left {
+    transform: translateX(-101%);
+}
+
+.portfolio-intro.is-opening .portfolio-intro__panel--right {
+    transform: translateX(101%);
+}
+
+.portfolio-intro__rain,
+.portfolio-intro__brand {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.portfolio-intro__rain {
+    width: 100%;
+    height: 100%;
+    opacity: .4;
+    mask-image: radial-gradient(ellipse at center, transparent 14%, black 72%);
+}
+
+.portfolio-intro__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.45rem, 2vmin, .9rem);
+    padding: 1rem max(1.25rem, env(safe-area-inset-right, 0px)) 1rem max(1.25rem, env(safe-area-inset-left, 0px));
+    text-align: center;
+}
+
+.portfolio-intro__brand svg {
+    display: block;
+    width: clamp(5rem, min(18vw, 28svh), 10rem);
+    height: auto;
+    fill: none;
+    stroke: var(--mint);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+.portfolio-intro__brand path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.portfolio-intro__shield {
+    stroke-width: 2.2;
+    opacity: .55;
+    transition: stroke-dashoffset var(--intro-shield) ease;
+}
+
+.portfolio-intro__monogram {
+    stroke-width: 3.6;
+    transition: stroke-dashoffset var(--intro-monogram) ease var(--intro-monogram-delay);
+}
+
+.portfolio-intro.is-drawing .portfolio-intro__brand path {
+    stroke-dashoffset: 0;
+}
+
+.portfolio-intro__name,
+.portfolio-intro__motto {
+    opacity: 0;
+    transform: translateY(.4rem);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.portfolio-intro__name {
+    font: 800 clamp(1.5rem, 4.2vw, 2.2rem)/1.1 var(--display);
+}
+
+.portfolio-intro__motto {
+    color: var(--stage-muted);
+    font-size: clamp(.85rem, 2vw, 1rem);
+    text-wrap: balance;
+}
+
+.portfolio-intro.is-name-visible .portfolio-intro__name,
+.portfolio-intro.is-motto-visible .portfolio-intro__motto {
+    opacity: 1;
+    transform: none;
+}
+
+.portfolio-intro__domain,
+.portfolio-intro__status {
+    position: absolute;
+    left: max(1rem, env(safe-area-inset-left, 0px));
+    color: var(--stage-muted);
+    font: 600 .78rem/1.4 var(--intro-mono);
+}
+
+.portfolio-intro__domain {
+    top: calc(env(safe-area-inset-top, 0px) + 1.75rem);
+}
+
+.portfolio-intro__status {
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 1.1rem);
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.portfolio-intro__progress {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--mint);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.portfolio-intro :is(.portfolio-intro__rain, .portfolio-intro__brand, .portfolio-intro__domain,
+    .portfolio-intro__status, .portfolio-intro__progress) {
+    transition: opacity var(--intro-fade);
+}
+
+.portfolio-intro.is-fading :is(.portfolio-intro__rain, .portfolio-intro__brand, .portfolio-intro__domain,
+    .portfolio-intro__status, .portfolio-intro__progress) {
+    opacity: 0;
+}
+
+.portfolio-intro__seam {
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - .5px);
+    width: 1px;
+    background: var(--mint);
+    box-shadow: 0 0 14px var(--mint);
+    transform: scaleY(0);
+    transition: transform .5s cubic-bezier(.65, 0, .35, 1), opacity .35s ease;
+}
+
+.portfolio-intro.has-seam .portfolio-intro__seam {
+    transform: scaleY(1);
+}
+
+.portfolio-intro.is-opening .portfolio-intro__seam {
+    opacity: 0;
+}
+
+.portfolio-intro:focus,
+#inicio h1[tabindex="-1"]:focus {
+    outline: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .intro-leaving .terminal-intro {
-        animation: terminal-out .95s cubic-bezier(.7, 0, .25, 1) both;
+    :is(.intro-on, .intro-complete) .hero h1 span {
+        animation: none;
     }
 
-    .intro-leaving body > :is(header, main, footer) {
-        animation: portfolio-in .95s cubic-bezier(.22, .65, .35, 1) both;
-    }
-}
-
-@keyframes terminal-blink {
-    50% { opacity: 0; }
-}
-
-@keyframes terminal-out {
-    to { transform: translateX(100%); }
-}
-
-@keyframes portfolio-in {
-    from {
+    .intro-on .hero :is(h1 > span, p, .actions) {
         opacity: 0;
-        transform: translateX(-2rem);
+        transform: translateY(1.2rem);
     }
-    to {
+
+    .intro-revealing .hero :is(h1 > span, p, .actions) {
         opacity: 1;
         transform: none;
+        transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1);
+        transition-delay: var(--intro-hero-delay, 0s);
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .terminal-intro__line--active::after {
-        animation: none;
+    .intro-revealing .hero h1 > span:nth-child(2) {
+        --intro-hero-delay: .12s;
+    }
+
+    .intro-revealing .hero h1 > span:nth-child(3) {
+        --intro-hero-delay: .24s;
+    }
+
+    .intro-revealing .hero > p {
+        --intro-hero-delay: .4s;
+    }
+
+    .intro-revealing .hero > .actions {
+        --intro-hero-delay: .52s;
     }
 }

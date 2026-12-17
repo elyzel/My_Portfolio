@@ -1,4 +1,4 @@
-afterPortfolioIntro(() => {
+(() => {
   // Densidade, brilho e ritmo da chuva, em pixels CSS e segundos.
   const CONFIG = {
     activeFraction: .5,
@@ -21,6 +21,7 @@ afterPortfolioIntro(() => {
   const canvas = document.querySelector('.hero-rain');
   const hero = canvas?.parentElement;
   if (!hero) return;
+  let revealed = !document.documentElement.classList.contains('intro-on');
 
   const text = [hero.querySelector('h1'), hero.querySelector('.hero > p'), hero.querySelector('.hero .actions')];
   const calmBounds = new Float32Array(text.length * 4);
@@ -237,11 +238,11 @@ afterPortfolioIntro(() => {
   }
 
   function syncPlayback() {
-    if (!inView || document.hidden || reducedMotion.matches) stop();
+    if (!inView || document.hidden || reducedMotion.matches || !revealed) stop();
     if (!inView || document.hidden || !layers.length) return;
-    if (reducedMotion.matches) {
-      if (!painted) draw();
-    } else if (frame === null) {
+    // Prepara o primeiro quadro mesmo com a cortina fechada.
+    if (!painted) draw();
+    if (revealed && !reducedMotion.matches && frame === null) {
       frame = requestAnimationFrame(tick);
     }
   }
@@ -291,12 +292,19 @@ afterPortfolioIntro(() => {
     }
   }
 
+  function reveal() {
+    revealed = true;
+    syncSafely();
+  }
+
   try {
     context = canvas.getContext('2d');
     if (!context) {
       disable();
       return;
     }
+    const bounds = hero.getBoundingClientRect();
+    inView = bounds.bottom >= -32 && bounds.top <= innerHeight + 32;
     refresh();
     if (options.signal.aborted) return;
     resizeObserver = new ResizeObserver(queueRefresh);
@@ -322,9 +330,16 @@ afterPortfolioIntro(() => {
       syncSafely();
     }, options);
     addEventListener('resize', queueRefresh, options);
+    if (!revealed) {
+      addEventListener('portfolio:intro-reveal', reveal, { ...options, once: true });
+      addEventListener('portfolio:intro-end', () => {
+        reveal();
+        queueRefresh();
+      }, { ...options, once: true });
+    }
     document.addEventListener('visibilitychange', syncSafely, options);
     document.fonts?.ready.then(queueRefresh);
   } catch {
     disable();
   }
-});
+})();
